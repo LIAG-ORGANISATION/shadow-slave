@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><link rel="icon" href="data:,"><title>Brume du Rivage · La Cité sombre</title>
+<style>
+@font-face{font-family:Title;src:url(../../media/cinzel.woff2)}
+@font-face{font-family:Text;src:url(../../media/spectral-400-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#392426,#090a10 75%);color:#f5eadd;font:16px Text,serif}
+main{width:min(94vw,calc((100svh - 205px)*1.6667),1560px);min-width:min(94vw,670px);padding:22px 0}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font:500 clamp(23px,3vw,38px) Title,serif;letter-spacing:.03em;margin:4px 0}
+small,button,a,b{font:600 13px Title,serif;color:#f0cb8b;letter-spacing:.04em}
+small{font-size:11px;letter-spacing:.22em}
+button{color:#dacaba;background:none;cursor:pointer;padding:9px 13px;border:1px solid transparent}
+button:hover,a:hover{color:white}
+button[aria-pressed=true]{border-color:#b99661;background:linear-gradient(120deg,#5b402a5e,#291c19);color:#ffe8b4}
+figure{position:relative;margin:15px 0;aspect-ratio:5/3;box-shadow:0 0 0 1px #b58b55a3,0 12px 35px #0005;--x:50%;isolation:isolate;overflow:hidden}
+img,input{width:100%;height:100%;position:absolute;inset:0;margin:0}
+#old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+input{cursor:ew-resize;opacity:0;z-index:3}
+figure:focus-within{outline:2px solid #ffdc98;outline-offset:3px}
+i{display:grid;place-items:center;position:absolute;top:0;bottom:0;left:var(--x);width:1px;background:#ffe5b6;box-shadow:0 0 5px #140b00}
+i:after{content:"‹  ›";position:absolute;white-space:pre;font:24px/36px Georgia;text-align:center;border:1px solid #ffe3af;background:#171318da;color:#ffde9e;border-radius:50%;width:36px}
+b{position:absolute;background:#0b0b10cc;padding:5px 12px;top:12px;left:12px;font-size:12px}
+b+b{left:auto;right:12px}
+footer{color:#d8cabf;font-size:15px}
+a{text-decoration:none;border-bottom:1px solid #a48a61;padding:5px 0}
+@media(max-width:680px){nav{width:100%;gap:0}button{padding:9px 6px;font-size:12px}footer{justify-content:center;text-align:center}b{top:5px;left:5px;font-size:10px}b+b{right:5px}}
+</style>
+<main>
+<header>
+<div><small>LE RIVAGE OUBLIÉ</small><h1>La Cité sombre</h1></div>
+<nav aria-label="Point de vue">
+<button aria-pressed="true" data-view="Horizon">Horizon</button>
+<button aria-pressed="false" data-view="Horizon-nuit">Nuit</button>
+<button aria-pressed="false" data-view="Remparts">Remparts</button>
+</nav>
+</header>
+<figure>
+<img id="new" src="V3-Horizon.jpg" alt="Horizon dans la nouvelle version">
+<img id="old" src="Horizon.jpg" alt="Horizon dans la version précédente">
+<b>Avant</b><b>Après</b><i aria-hidden="true"></i>
+<input type="range" min="0" max="100" step="0.1" value="50" aria-label="Part de la vue avant modification">
+</figure>
+<footer><span>Fais glisser le curseur pour comparer les deux rendus.</span>
+<a href="visite.html#horizon">Explorer en 3D <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M4 2h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></footer>
+</main>
+<script>
+const range=document.querySelector('input');
+range.oninput=()=>document.querySelector('figure').style.setProperty('--x',range.value+'%');
+const buttons=document.querySelectorAll('button');
+for(const button of buttons)button.onclick=()=>{
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));
+ const file=button.dataset.view+'.jpg';
+ const before=document.querySelector('#old'),after=document.querySelector('#new');
+ before.src=file;after.src='V3-'+file;
+ before.alt=button.textContent+' avant modification';after.alt=button.textContent+' après modification';
+ document.querySelector('a').href='visite.html'+(button.dataset.view==='Remparts'?'':'#horizon');
+};
+</script>
+</html>
