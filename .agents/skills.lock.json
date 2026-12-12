@@ -1,0 +1,154 @@
+{
+  "implement": {
+    "kind": "adapted",
+    "files": {
+      "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+    },
+    "source": "https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/engineering/implement"
+  },
+  "diagnosing-bugs": {
+    "kind": "adapted",
+    "files": {
+      "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+    },
+    "source": "https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/engineering/diagnosing-bugs"
+  },
+  "tdd": {
+    "kind": "adapted",
+    "files": {
+      "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "mocking.md": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+      "tests.md": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
+    },
+    "source": "https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/engineering/tdd"
+  },
+  "code-review": {
+    "kind": "adapted",
+    "files": {
+      "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+    },
+    "source": "https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/engineering/code-review"
+  },
+  "shadow-frontend": {
+    "kind": "local",
+    "files": {}
+  },
+  "optimize-web-animations": {
+    "kind": "adapted",
+    "files": {
+      "LICENSE": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6"
+    },
+    "source": "https://github.com/MengTo/Skills/tree/cca600cf28d1787f155074d1e623317a72bfe113/agent-skills/codex/optimize-web-animations"
+  },
+  "design-motion-for-shot-transitions": {
+    "kind": "upstream",
+    "files": {
+      "LICENSE": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+      "SKILL.md": "142e561398721d0e2b5a634a5fee8fc171cafe43983367c656bdde0da8018716"
+    },
+    "source": "https://github.com/MengTo/Skills/tree/cca600cf28d1787f155074d1e623317a72bfe113/agent-skills/procedural-film/design-motion-for-shot-transitions"
+  },
+  "light-photorealistic-threejs-sets": {
+    "kind": "upstream",
+    "files": {
+      "LICENSE": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+      "SKILL.md": "65dcc06c09fefe1cd46d070e59efeb304c80bb25412cf45731fa4d2adfbb6199"
+    },
+    "source": "https://github.com/MengTo/Skills/tree/cca600cf28d1787f155074d1e623317a72bfe113/agent-skills/procedural-film/light-photorealistic-threejs-sets"
+  },
+  "3d-virtual-tour": {
+    "kind": "upstream",
+    "files": {
+      "LICENSE": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+      "SKILL.md": "e1626474c570185db9a41baba57baac8c551620e98203a90a56e03fcc5a44e86",
+      "REFERENCES.md": "4b2b8272f7f1f276416a3d412e5b475cd2c9fcc0e48778f8dec9e38ff7f70e74"
+    },
+    "source": "https://github.com/MengTo/Skills/tree/cca600cf28d1787f155074d1e623317a72bfe113/agent-skills/3d/3d-virtual-tour"
+  },
+  "3d-high-resolution-textures": {
+    "kind": "upstream",
+    "files": {
+      "LICENSE": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+      "SKILL.md": "6bda76f3420184bde18cf5f0d543727543cf8d9a96f3b5393cd7044e09bfe5aa",
+      "REFERENCES.md": "ea471a4eb40d95e044bdeb403a2b05572185f9027ec8024b421e9675249defd3"
+    },
+    "source": "https://github.com/MengTo/Skills/tree/cca600cf28d1787f155074d1e623317a72bfe113/agent-skills/3d/3d-high-resolution-textures"
+  },
+  "3d-sky-background": {
+    "kind": "upstream",
+    "files": {
+      "LICENSE": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+      "SKILL.md": "74a4a1bf52e0f3c0075cf8aca7c80e6d6a46014796a4047dba4150ddf9c31f81",
+      "REFERENCES.md": "eac9b8836de425b7b5d2ae91777f9c2a3c39e5dcf17e84ee9af9da4a6e507b8e"
+    },
+    "source": "https://github.com/MengTo/Skills/tree/cca600cf28d1787f155074d1e623317a72bfe113/agent-skills/3d/3d-sky-background"
+  },
+  "3d-falling-leaves": {
+    "kind": "upstream",
+    "files": {
+      "LICENSE": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+      "SKILL.md": "63adf8b5ec0d96d397f56ff09facd9f68248f6ed881a2e05427f1c4e3ccf1d11",
+      "REFERENCES.md": "5c1aefb4431602c9994d166eb3f331c8d54f88ed1c1adb77333f0a169a86dc04"
+    },
+    "source": "https://github.com/MengTo/Skills/tree/cca600cf28d1787f155074d1e623317a72bfe113/agent-skills/3d/3d-falling-leaves"
+  },
+  "3d-kasumidera-ultra-realism": {
+    "kind": "adapted",
+    "files": {
+      "LICENSE": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6"
+    },
+    "source": "https://github.com/MengTo/Skills/tree/cca600cf28d1787f155074d1e623317a72bfe113/agent-skills/3d/3d-kasumidera-ultra-realism"
+  },
+  "threejs-performance": {
+    "kind": "reference",
+    "files": {
+      "LICENSE": "d26f12fa1a0e03fd5aa4d3cbf05262a9f1c684672d0864abac78b3bbb12b268c",
+      "references/guide.md": "dacbf6a43ed280bdfcda2ce9fcf7a3f0ae54c25ed264e62f6e9a0117d6534285"
+    },
+    "source": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-performance"
+  },
+  "threejs-shaders": {
+    "kind": "reference",
+    "files": {
+      "LICENSE": "d26f12fa1a0e03fd5aa4d3cbf05262a9f1c684672d0864abac78b3bbb12b268c",
+      "references/guide.md": "8dc55ed6cc348abaad60851ae9f3f5ebcc6e3027dd7f7a55acc1832c73f11bca"
+    },
+    "source": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-shaders"
+  },
+  "threejs-reference-reading": {
+    "kind": "upstream",
+    "files": {
+      "LICENSE": "f1bda038ede2d9c31d1dfd57db6e064f91f06862a31e36cfce78c351658ea397",
+      "SKILL.md": "ed82883130608c8aea4e456520b219720d12ed47624cc39e7735951321af6e15",
+      "references/reference-decoding-and-misreadings.md": "f2e5c53062d9218c9c4347214d4e4ec9113abe7590f4f3e479f74295c5a03e2b",
+      "references/style-method-and-open-design.md": "c40d47bf698cf64b9467bc24257c5f8b956593e41d50b617f92ee5e7af685dbd"
+    },
+    "source": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/tree/9384ecd3073733427b21748eb07d10b288142392/skills/threejs-reference-reading"
+  },
+  "threejs-temporal-stability": {
+    "kind": "upstream",
+    "files": {
+      "LICENSE": "f1bda038ede2d9c31d1dfd57db6e064f91f06862a31e36cfce78c351658ea397",
+      "SKILL.md": "ed59b625bb42bd42a8d64fcc71f92722a379857b811b040e96505d5f736e9d54",
+      "references/motion-bisection-and-plausibility.md": "87bb71dd75dffe50f0a9bc2ce106e74755f84369dc8ddbe930a0664dbbff7dc2",
+      "references/temporal-stability-and-aa.md": "0dfa0b11fe9289c98b144a12ad30c5666e3bc2e50a43de773d0c43c10f70fd20"
+    },
+    "source": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/tree/9384ecd3073733427b21748eb07d10b288142392/skills/threejs-temporal-stability"
+  },
+  "threejs-procedural-vegetation": {
+    "kind": "adapted",
+    "files": {
+      "LICENSE": "f1bda038ede2d9c31d1dfd57db6e064f91f06862a31e36cfce78c351658ea397",
+      "references/botanical-archetypes-lod-and-wind.md": "90ac2e38ab992b3cc28e41944c36b5112e58292e936f6cab1214de0f9cfad5da"
+    },
+    "source": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/tree/9384ecd3073733427b21748eb07d10b288142392/skills/threejs-procedural-vegetation"
+  },
+  "threejs-visual-validation": {
+    "kind": "adapted",
+    "files": {
+      "LICENSE": "f1bda038ede2d9c31d1dfd57db6e064f91f06862a31e36cfce78c351658ea397",
+      "references/graphics-validation-protocol.md": "dff7a713ddfb1d103447a6f8bb334680abb610dbe3c13b47258b7148a35dd58a"
+    },
+    "source": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/tree/9384ecd3073733427b21748eb07d10b288142392/skills/threejs-visual-validation"
+  }
+}

@@ -3,3 +3,4 @@ docs/fr/*.html linguist-generated=true
 docs/app.js linguist-generated=true
 docs/media/scene-language.js linguist-generated=true
 docs/media/*.html linguist-vendored=true
+.agents/** text eol=lf

@@ -13,6 +13,8 @@
     "test:e2e": "playwright test",
     "check": "npm run format:check && npm run build && npm test && npm run test:e2e",
     "format": "prettier --write src scripts tests playwright.config.ts",
+    "capture": "npm run build && tsx scripts/capture.ts",
+    "skills:check": "tsx --test tests/skills.test.ts",
     "preview": "tsx scripts/serve.ts",
     "format:check": "prettier --check src scripts tests playwright.config.ts"
   },

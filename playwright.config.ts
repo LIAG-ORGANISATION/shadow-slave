@@ -1,9 +1,6 @@
 import { defineConfig } from "@playwright/test";
-import { existsSync } from "node:fs";
+import { launchOptions } from "./scripts/chromium";
 const baseURL = "http://127.0.0.1:4189/shadow-slave/";
-const executablePath =
-  process.env.CHROMIUM ||
-  (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined);
 export default defineConfig({
   testDir: "tests",
   testMatch: "**/*.spec.ts",
@@ -17,9 +14,6 @@ export default defineConfig({
   use: {
     baseURL,
     reducedMotion: "reduce",
-    launchOptions: {
-      ...(executablePath ? { executablePath } : {}),
-      args: ["--enable-unsafe-swiftshader"],
-    },
+    launchOptions,
   },
 });

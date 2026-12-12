@@ -2,7 +2,7 @@
 
 A bilingual fan encyclopedia of Guiltythree’s *Shadow Slave*. Explore the Forgotten Shore through 21 entries, an illustrated atlas, five WebGL scenes and a gallery of animated portraits.
 
-[English](https://liag-organisation.github.io/shadow-slave/) · [Français](https://liag-organisation.github.io/shadow-slave/fr/) · [Guide de développement en français](CONTRIBUTING.md)
+[English](https://liag-organisation.github.io/shadow-slave/) · [Français](https://liag-organisation.github.io/shadow-slave/fr/) · [Guide de développement en français](CONTRIBUTING.md) · [Agent skills](SKILLS.md)
 
 ## Local development
 
@@ -39,6 +39,14 @@ npm run check
 ```
 
 Set `CHROMIUM` to an existing Chromium executable to use it instead. The full check runs Prettier, strict TypeScript, the production build, Node tests and Playwright. Browser tests start their own server on port 4189 under the production path. Use `npm run format` to apply the formatting rules.
+
+### Development workflow and visual checks
+
+Start with one observable behavior. Add a failing test, implement the smallest change that passes, then refactor and run the complete suite. The [contribution guide](CONTRIBUTING.md) includes focused commands and scene review steps.
+
+Run `npm run capture -- --label before` before a visual change and repeat with `--label after` once implemented. Each run builds the site and saves eight PNGs with a manifest under `.captures/<label>/`. Pass `--fallback` after the label to exercise the still images without WebGL. Use a new label for each run.
+
+Codex discovers the repository's [skills](SKILLS.md) in `.agents/skills/`. Run `npm run skills:check` to validate the catalogue, local references and pinned file hashes offline.
 
 ## Publishing
 
