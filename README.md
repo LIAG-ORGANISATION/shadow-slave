@@ -1,38 +1,52 @@
 # Shadow Slave · Forgotten Shore
 
-An unofficial fan encyclopedia inspired by Guiltythree’s *Shadow Slave*. Explore 21 entries in English or French, five interactive Three.js scenes and a gallery of animated portraits. The atlas and illustrations are artistic interpretations of the early volumes.
+A bilingual fan encyclopedia of Guiltythree’s *Shadow Slave*. Explore the Forgotten Shore through 21 entries, an illustrated atlas, five WebGL scenes and a gallery of animated portraits.
 
-[English edition](docs/index.html) · [Édition française](docs/fr/index.html) · [Credits](docs/credits.html)
+[English](https://liag-organisation.github.io/shadow-slave/) · [Français](https://liag-organisation.github.io/shadow-slave/fr/) · [Guide de développement en français](CONTRIBUTING.md)
 
-## Run locally
+## Local development
 
-Serve the static files with `python3 -m http.server 3000 --bind 127.0.0.1 --directory docs` and open <http://127.0.0.1:3000/>. The site includes its own fonts, videos, illustrations and scene assets. WebGL 2 enables 3D views. Static images are available as a fallback.
-
-## Edit and build
-
-Use Node.js 22 or later. No package installation is required to build the site.
-
-- Edit the French entries in `contenu.mjs` and `portraits.mjs`. Update the corresponding English text in `english.mjs`.
-- Edit templates in `construire.mjs` and `sources/`. The edition generator in `editions.mjs` builds both search indexes and the localized pages and scripts. Keep the existing file names for incoming links and bookmarks.
-- Edit the shared styles in `docs/style.css`, `docs/tableaux.css` and `docs/runes.css`. The language selector lives in `docs/languages.js`. Scene controls use `docs/media/scene-language.js` and `docs/media/scene-runes.css`.
-- Run `node construire.mjs` and commit the source changes together with the regenerated files in `docs/`. This folder also contains original assets, so keep it when rebuilding.
-
-## Test
-
-Run the following checks after a build.
+Use Node.js 24 LTS and npm. The minimum supported Node.js version is 22.18.
 
 ```sh
-node controle-portraits.mjs
-node controle-tableaux.mjs
-node visites.mjs
+npm ci
+npm run dev
 ```
 
-For browser tests install Playwright with `npm install --no-save playwright` and `npx playwright install chromium`. Run `node verifier.mjs`. The suite intercepts all requests and serves local files under the project URL. It checks both editions, links, favorites, search, gallery navigation, WebGL and layout from 320 to 1280 pixels. Set `CHROMIUM` to use an existing executable.
+Open <http://127.0.0.1:4173/shadow-slave/>. The development server watches TypeScript files and renders into `.dev/`. Refresh the browser after the rebuild. The site works without API keys or a database.
 
-## GitHub Pages
+## Architecture
 
-In **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/docs**, then save. The static root is English and the French version is under `fr/`. Keep the empty `.nojekyll` file. No custom domain or build workflow is required.
+React renders a full HTML document for each page and locale at build time. The client hydrates the same component tree. Regular links work on GitHub Pages, including bookmarked `.html` addresses. English is the default and French uses `fr/`. The URL carries the selected entry, volume, gallery portrait and scene. Browser storage holds the language preference and favorites.
 
-## Attribution
+| Area | Source |
+| --- | --- |
+| Document, page selection and localized paths | [App.tsx](src/App.tsx), [routes.ts](src/routes.ts), [edition.tsx](src/edition.tsx) |
+| Entry IDs, typed data, UI translations and search | [src/content](src/content) |
+| Shared navigation, cards, favorites and dialogs | [src/components](src/components) |
+| Archives, atlas, profiles, gallery and credits | [src/pages](src/pages) |
+| WebGL viewer, fallback images and camera messages | [src/scenes](src/scenes) |
+| Static rendering and local HTTP server | [scripts](scripts) |
+| Data integrity and browser tests | [tests](tests) |
 
-This is an independent fan project. The original novel and its characters belong to their respective rights holders. See the [credits](docs/credits.html) and the license files in [docs/media](docs/media) for Three.js, fonts, icons and textures.
+The five precompiled Three.js scenes in `docs/media/` load in iframes on demand. The React viewer releases the frame when closed. A still image is available when WebGL 2 is unavailable. The gallery respects reduced motion and loads video for the selected character only.
+
+## Verification
+
+```sh
+npx playwright install chromium
+npm run check
+```
+
+Set `CHROMIUM` to an existing Chromium executable to use it instead. The full check runs Prettier, strict TypeScript, the production build, Node tests and Playwright. Browser tests start their own server on port 4189 under the production path. Use `npm run format` to apply the formatting rules.
+
+## Publishing
+
+GitHub Pages serves **main → /docs**. Run `npm run check` and commit the regenerated output together with source changes. Check the production version locally with `npm run preview`. GitHub Pages serves the committed files directly.
+
+- Generated files are `docs/*.html`, `docs/fr/*.html`, `docs/app.js` and `docs/media/scene-language.js`.
+- **Keep the rest of `docs/`.** It contains the original styles, illustrations, fonts, video, compiled scenes, license files and `.nojekyll`.
+
+## Credits
+
+This is an independent fan project. The novel and characters belong to their respective rights holders. See the [credits](https://liag-organisation.github.io/shadow-slave/credits.html) and [bundled notices](docs/media) for attribution and third-party licenses.

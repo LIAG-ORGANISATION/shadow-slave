@@ -1,0 +1,5 @@
+docs/*.html linguist-generated=true
+docs/fr/*.html linguist-generated=true
+docs/app.js linguist-generated=true
+docs/media/scene-language.js linguist-generated=true
+docs/media/*.html linguist-vendored=true

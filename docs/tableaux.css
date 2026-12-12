@@ -196,7 +196,7 @@ nav svg {
   transition: transform 0.35s;
 }
 #prev:hover svg {
-  transform: translateX(-5px) rotate(180deg);
+  transform: translateX(-5px);
 }
 #switch:hover svg {
   transform: translateX(5px);
