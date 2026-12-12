@@ -29,6 +29,10 @@ test("carousel, favorites, filters and stored language", async ({ page }) => {
   await page.getByRole("button", { name: "Next place" }).click();
   await expect(page.locator("h1:visible")).toHaveText("Bright Castle");
   await page.getByRole("button", { name: "Previous place" }).click();
+  const visit = page.getByRole("button", { name: "Explore in 3D" });
+  await visit.hover();
+  // Only the clipped pseudo-elements should paint the button's silhouette.
+  await expect(visit).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await page.getByRole("button", { name: "Characters" }).click();
   await expect(cards).toHaveCount(5);
   await page.getByRole("button", { name: "Favorite · Sunny" }).click();

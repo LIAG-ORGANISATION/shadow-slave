@@ -360,9 +360,6 @@ small {
   display: inline-flex;
   align-items: center;
 }
-.visit:hover {
-  background: #19191d;
-}
 .slideNav {
   position: absolute;
   right: var(--margin);
