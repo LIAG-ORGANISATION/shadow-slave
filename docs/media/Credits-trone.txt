@@ -1,0 +1,8 @@
+Château lumineux V2 • Salle du trône
+Interprétation de fans de l’univers de Shadow Slave, roman de Guiltythree. Projet non officiel.
+
+La géométrie, les motifs solaires, les textures procédurales et l’éclairage ont été créés pour cette scène à partir du concept de l’encyclopédie. Le siège vide, les proportions et les ambiances de jour et de nuit sont des choix artistiques.
+
+Modèle généré avec Blender. Rendu WebGL 2 avec Three.js, sous licence MIT. Voir LICENSE-three.
+
+Les panneaux de bronze, le brocart et le verre coloré partagent un atlas généré avec OpenAI ImageGen pour la version 2. Les volumes, les cadres, les broches et les rayons du soleil sont modélisés dans Blender.

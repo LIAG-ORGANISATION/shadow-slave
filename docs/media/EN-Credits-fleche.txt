@@ -1,0 +1,6 @@
+Crimson Spire · V2
+An unofficial fan interpretation of Guiltythree’s Shadow Slave. The architecture, light and camera angles are artistic choices.
+
+Seven illustrations created with OpenAI ImageGen. Terrain, crystal, arches and steps modeled in Blender. Three.js projects the artwork onto the 3D surfaces and renders light, mist and water. MIT license in LICENSE-three.
+
+The views of the stairs, abyss and Gateway are artistic interpretations of the location.

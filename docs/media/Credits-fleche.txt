@@ -1,0 +1,6 @@
+La Flèche cramoisie · V2
+Visite de fans inspirée de Shadow Slave, roman de Guiltythree. Projet non officiel. Les formes architecturales, la lumière et les points de vue relèvent de l’interprétation artistique.
+
+Sept illustrations créées avec OpenAI ImageGen pour cette visite. Reliefs, cristal, arches et marches modélisés dans Blender. Projection des illustrations sur les décors 3D et effets de lumière, de brume et d’eau dans Three.js. Licence MIT de Three.js dans LICENSE-three.
+
+Les vues de l’escalier, de l’abîme et de la Porte sont des interprétations libres du lieu, à distinguer du récit du roman.

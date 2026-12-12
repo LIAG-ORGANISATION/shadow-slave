@@ -1,0 +1,13 @@
+Cité sombre • Panorama du Château lumineux
+Interprétation de fans de l’univers de Shadow Slave, roman de Guiltythree. Projet non officiel.
+
+La géométrie des remparts, des ruines et du paysage, le tracé des rues, le motif des bannières et les éclairages sont des créations pour cette visite. La carte et les proportions de la ville sont indicatives.
+
+Modélisation avec Blender. Rendu WebGL 2 avec Three.js, sous licence MIT fournie dans LICENSE-three.
+
+Données de luminance du ciel dérivées de Belfast Sunset (Pure Sky) par Dimitrios Savva, Greg Zaal et Jarod Guest, Poly Haven, licence CC0.
+https://polyhaven.com/a/belfast_sunset_puresky
+https://polyhaven.com/license
+
+Version 2 • Horizon
+La vue des montagnes lointaines et de la Flèche cramoisie utilise une illustration originale générée avec OpenAI ImageGen, projetée sur un relief Blender. Les récifs, les coraux, le champ de vagues et les reflets sont procéduraux.

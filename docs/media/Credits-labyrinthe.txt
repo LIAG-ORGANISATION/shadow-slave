@@ -1,0 +1,4 @@
+Le Labyrinthe de corail · V1
+Interprétation de fans du Rivage oublié, inspirée de Shadow Slave, roman de Guiltythree. Projet non officiel. La disposition des chemins, le point de vue sur la Flèche et les ambiances sont des choix artistiques.
+
+Concepts d’aube, de marée et de panorama créés avec OpenAI ImageGen pour cette scène. Reliefs et ramures créés dans Blender. Visionneuse WebGL 2 avec Three.js, licence MIT dans LICENSE-three.

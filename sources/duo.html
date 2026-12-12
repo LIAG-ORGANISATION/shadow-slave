@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#090a0d" />
+    <title>Tableaux du Rivage oublié · Shadow Slave</title>
+    <link rel="stylesheet" href="tableaux.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M2 12h20m-8-7 8 7-8 7" />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24">
+          <path d="M8 5v14m8-14v14" stroke-width="2.6" />
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path d="M6 4v16l13-8z" />
+        </symbol>
+        <symbol id="fit" viewBox="0 0 24 24">
+          <path d="M8 4H3v5m13-5h5v5M3 15v5h5m8 0h5v-5" />
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <div id="wall"></div>
+      <div class="shade"></div>
+      <header>
+        <a id="back" href="sunny.html"
+          ><svg class="left"><use href="#arrow" /></svg>La fiche</a
+        >
+        <div class="tools">
+          <button id="animate">
+            <svg><use href="#play" /></svg><span>Lecture</span>
+          </button>
+          <button
+            id="expand"
+            aria-label="Voir le tableau en entier"
+            title="Voir le tableau en entier (H)"
+          >
+            <svg><use href="#fit" /></svg>
+          </button>
+        </div>
+      </header>
+      <section aria-live="polite" aria-atomic="true">
+        <p><i></i> La Cité sombre</p>
+        <h1></h1>
+        <em></em>
+      </section>
+      <nav aria-label="Autres tableaux">
+        <button id="prev" aria-label="Tableau précédent">
+          <svg class="left"><use href="#arrow" /></svg><span></span>
+        </button>
+        <button id="switch" aria-label="Changer de tableau">
+          <span></span><svg><use href="#arrow" /></svg>
+        </button>
+      </nav>
+      <button id="restore" hidden aria-label="Rétablir les commandes">
+        <span>Retour</span>
+      </button>
+      <noscript
+        ><a href="media/tableau-Sunny.webp">Sunny</a> ·
+        <a href="media/tableau-Nephis.webp">Nephis</a> ·
+        <a href="media/tableau-Cassie.webp">Cassie</a> ·
+        <a href="media/tableau-Effie.webp">Effie</a> ·
+        <a href="media/tableau-Kai.webp">Kai</a></noscript
+      >
+    </main>
+    <script src="tableaux.js"></script>
+  </body>
+</html>

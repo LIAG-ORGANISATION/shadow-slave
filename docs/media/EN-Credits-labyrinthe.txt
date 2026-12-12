@@ -1,0 +1,4 @@
+Coral Labyrinth · V1
+An unofficial fan interpretation of the Forgotten Shore in Guiltythree’s Shadow Slave.
+The layout, vantage point on the Spire and lighting are artistic choices.
+Dawn, tide and panorama concept art created with OpenAI ImageGen. Terrain and branches modeled in Blender. WebGL 2 viewer built with Three.js under MIT license (LICENSE-three).

@@ -1,0 +1,25 @@
+Ashen Barrow • V11
+Exploration de fan inspirée de Shadow Slave, roman de Guiltythree.
+Les proportions et les ambiances sont une interprétation artistique.
+
+Textures et éclairage de référence de Poly Haven, sous licence CC0
+https://polyhaven.com/license
+
+Bark Brown 02 — Rob Tuytel
+https://polyhaven.com/a/bark_brown_02
+
+Aerial Ground Rock — Rob Tuytel
+https://polyhaven.com/a/aerial_ground_rock
+
+Belfast Sunset (Pure Sky) — Dimitrios Savva, Greg Zaal et Jarod Guest
+https://polyhaven.com/a/belfast_sunset_puresky
+
+Three.js • licence MIT fournie dans LICENSE-three
+
+Méthodes de rendu étudiées dans le dépôt Skills de Meng To
+https://github.com/MengTo/Skills/blob/main/agent-skills/procedural-film/light-photorealistic-threejs-sets/SKILL.md
+https://github.com/MengTo/Skills/blob/main/agent-skills/3d/3d-ultra-realistic-water/SKILL.md
+
+Le comparateur présente les vues Marée et Racines capturées en WebGL dans les versions V10 et V11. La référence artistique est une image fixe produite avec OpenAI ImageGen à partir du cadrage Marée de la V8.
+
+Le panorama d’orage de la V11 est une création OpenAI ImageGen, utilisée dans Three.js pour les lointains et les reflets. Les récifs proches sont modélisés avec Blender.

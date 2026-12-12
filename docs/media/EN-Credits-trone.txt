@@ -1,0 +1,7 @@
+Bright Castle V2 • Throne Room
+An unofficial fan interpretation of Guiltythree’s Shadow Slave.
+
+The architecture, solar motifs, procedural textures and lighting were created for this scene from the encyclopedia’s concept art. The empty throne, scale and lighting by day and night are artistic choices.
+
+Modeled in Blender. WebGL 2 rendering by Three.js under MIT license (LICENSE-three).
+The bronze panels, brocade and stained glass use a shared texture atlas created with OpenAI ImageGen for V2. The volumes, frames, pins and sunbeams were modeled in Blender.

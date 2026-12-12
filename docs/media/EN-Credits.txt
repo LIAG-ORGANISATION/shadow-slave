@@ -1,0 +1,18 @@
+Ashen Barrow • V11
+An unofficial fan exploration inspired by Guiltythree’s Shadow Slave. Scale, lighting and atmosphere are artistic interpretations.
+
+Textures and reference lighting from Poly Haven under CC0
+https://polyhaven.com/license
+Bark Brown 02 — Rob Tuytel
+https://polyhaven.com/a/bark_brown_02
+Aerial Ground Rock — Rob Tuytel
+https://polyhaven.com/a/aerial_ground_rock
+Belfast Sunset (Pure Sky) — Dimitrios Savva, Greg Zaal and Jarod Guest
+https://polyhaven.com/a/belfast_sunset_puresky
+
+Three.js • MIT license in LICENSE-three
+Rendering references from Meng To’s Skills repository
+https://github.com/MengTo/Skills/blob/main/agent-skills/procedural-film/light-photorealistic-threejs-sets/SKILL.md
+https://github.com/MengTo/Skills/blob/main/agent-skills/3d/3d-ultra-realistic-water/SKILL.md
+
+The comparison shows the Tide and Roots views from V10 and V11 in WebGL. The reference illustration was created with OpenAI ImageGen from the V8 Tide view. The storm panorama for V11 was created with OpenAI ImageGen for the horizon and reflections in Three.js. The near reefs were modeled in Blender.

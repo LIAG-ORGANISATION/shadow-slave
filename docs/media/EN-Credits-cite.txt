@@ -1,0 +1,11 @@
+Dark City • A view from the Bright Castle
+An unofficial fan interpretation of Guiltythree’s Shadow Slave.
+
+The battlements, ruins, landscape, street plan, banners and lighting were created for this tour. Map positions and scale are approximate.
+Modeled in Blender. WebGL 2 rendering by Three.js under MIT license (LICENSE-three).
+Sky luminance derived from Belfast Sunset (Pure Sky) by Dimitrios Savva, Greg Zaal and Jarod Guest, Poly Haven, CC0.
+https://polyhaven.com/a/belfast_sunset_puresky
+https://polyhaven.com/license
+
+V2 • Horizon
+An illustration made with OpenAI ImageGen was projected onto Blender geometry to depict the distant mountains and the Crimson Spire. The reefs, coral, waves and reflections are procedural.
