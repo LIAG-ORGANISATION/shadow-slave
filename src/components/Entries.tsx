@@ -16,6 +16,7 @@ import {
 import { entries, type EntryId } from "../content/catalog";
 import { pageUrl } from "../routes";
 import { useEdition } from "../edition";
+import { allowed, useProgress } from "../progress";
 import { Save } from "./Favorites";
 
 export const icons = {
@@ -49,26 +50,29 @@ export function Picture({ id }: { id: EntryId }) {
 }
 export function Cards({ ids }: { ids: EntryId[] }) {
   const { lang, t } = useEdition();
+  const { limit } = useProgress();
   return (
     <div className="grid">
-      {ids.map((id) => {
-        const entry = entries[id];
-        const Icon = categories[entry.kind];
-        return (
-          <div key={id} className="card">
-            <a href={pageUrl(id)}>
-              <Picture id={id} />
-              <div className="label">
-                <small>
-                  <Icon /> {t[entry.kind]}
-                </small>
-                <h3>{entry[lang].name}</h3>
-              </div>
-            </a>
-            <Save id={id} />
-          </div>
-        );
-      })}
+      {ids
+        .filter((id) => allowed(id, limit))
+        .map((id) => {
+          const entry = entries[id];
+          const Icon = categories[entry.kind];
+          return (
+            <div key={id} className="card">
+              <a href={pageUrl(id)}>
+                <Picture id={id} />
+                <div className="label">
+                  <small>
+                    <Icon /> {t[entry.kind]}
+                  </small>
+                  <h3>{entry[lang].name}</h3>
+                </div>
+              </a>
+              <Save id={id} />
+            </div>
+          );
+        })}
     </div>
   );
 }

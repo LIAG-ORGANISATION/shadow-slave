@@ -9,6 +9,15 @@ const output = process.env.NODE_ENV === "development" ? ".dev" : "docs";
 await mkdir(output + "/fr", { recursive: true });
 const production = process.env.NODE_ENV !== "development";
 await build({
+  entryPoints: ["src/scenes/relief.ts"],
+  outfile: output + "/media/relief.js",
+  bundle: true,
+  minify: production,
+  format: "esm",
+  target: "es2022",
+  legalComments: "eof",
+});
+await build({
   entryPoints: {
     app: "src/client.tsx",
     "media/scene-language": "src/scenes/controls.ts",

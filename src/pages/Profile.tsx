@@ -1,3 +1,4 @@
+import { allowed, useProgress } from "../progress";
 import { useState } from "react";
 import { BookOpen, MapPin, Play, Search, X } from "lucide-react";
 import { cast, entries, type EntryId } from "../content/catalog";
@@ -12,8 +13,9 @@ export function Profile({ entry, id }: { entry: Character; id: EntryId }) {
   const hash = useHash();
   const [mode, setMode] = useState<"one" | "both" | null>(null);
   const copy = entry[lang];
+  const { limit } = useProgress();
   const { name, alt, second } = copy;
-  const city = !second || hash === "#volume-2";
+  const city = !second || (limit >= 2 && hash === "#volume-2");
   const volume = city ? 2 : 1;
   const reading = city && second ? second : copy;
   const suffix = city ? "#volume-2" : "";
@@ -28,7 +30,7 @@ export function Profile({ entry, id }: { entry: Character; id: EntryId }) {
       <p>{reading.body}</p>
     </>
   );
-  const both = mode === "both";
+  const both = limit >= 2 && mode === "both";
   return (
     <article
       className={"wrap " + (second ? "character" : "city-profile")}
@@ -37,15 +39,17 @@ export function Profile({ entry, id }: { entry: Character; id: EntryId }) {
       <div className="cast-head">
         <Back />
         <div className="cast-list" role="navigation" aria-label={t.cast}>
-          {cast.map((key) => (
-            <a
-              key={key}
-              href={pageUrl(key) + suffix}
-              aria-current={key === id ? "page" : undefined}
-            >
-              {entries[key][lang].name}
-            </a>
-          ))}
+          {cast
+            .filter((key) => allowed(key, limit))
+            .map((key) => (
+              <a
+                key={key}
+                href={pageUrl(key) + suffix}
+                aria-current={key === id ? "page" : undefined}
+              >
+                {entries[key][lang].name}
+              </a>
+            ))}
         </div>
       </div>
       <div className="folio">
@@ -85,7 +89,7 @@ export function Profile({ entry, id }: { entry: Character; id: EntryId }) {
           </small>
           <Title id={id} />
           <p className="epithet">{copy.tag}</p>
-          {second && (
+          {second && limit >= 2 && (
             <div className="eras" role="group" aria-label={t.period}>
               <button
                 aria-pressed={!city}
@@ -115,9 +119,15 @@ export function Profile({ entry, id }: { entry: Character; id: EntryId }) {
             text
           )}
           <div className="cast-links">
-            <a href={link}>
-              <Play />
-              {second ? t.film : copy.caption}
+            {limit >= 2 && (
+              <a href={link}>
+                <Play />
+                {second ? t.film : copy.caption}
+              </a>
+            )}
+            <a href={"chroniques.html#" + id}>
+              <BookOpen />
+              {t.chronicles}
             </a>
             <a
               id="location"
@@ -130,7 +140,7 @@ export function Profile({ entry, id }: { entry: Character; id: EntryId }) {
               <MapPin />
               <span>{city ? t.visitCity : t.visitMaze}</span>
             </a>
-            {second && (
+            {second && limit >= 2 && (
               <button id="pair" onClick={() => setMode("both")}>
                 <BookOpen />
                 {t.compare}
@@ -139,7 +149,7 @@ export function Profile({ entry, id }: { entry: Character; id: EntryId }) {
           </div>
         </div>
       </div>
-      {second && (
+      {second && limit >= 2 && (
         <a className="tableau-link" href={link}>
           <img loading="lazy" src={image} alt="" />
           <span>
@@ -159,7 +169,11 @@ export function Profile({ entry, id }: { entry: Character; id: EntryId }) {
         >
           <div className="art-bar">
             <span>{name}</span>
-            <button id="swap" onClick={() => setMode(both ? "one" : "both")}>
+            <button
+              hidden={limit < 2}
+              id="swap"
+              onClick={() => setMode(both ? "one" : "both")}
+            >
               {both ? t.single : t.compare}
             </button>
             <button aria-label={t.closeArt} onClick={() => setMode(null)}>

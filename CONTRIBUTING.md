@@ -59,6 +59,14 @@ Le tableau utilise le nom de base de `film.file` avec les extensions `.webp` et 
 
 Les coordonnées `x` et `y` sont des pourcentages depuis le coin supérieur gauche. Le monde 0 correspond au Royaume des Rêves et le monde 1 au Monde éveillé. Pour partager un repère, utiliser `pin` avec l’identifiant du lieu principal. L’ordre dans `placeIds` détermine les numéros sur la carte. La propriété `art` indique la classe CSS de l’illustration.
 
+Le [relief](src/scenes/relief.ts) du Rivage est compilé séparément dans `docs/media/relief.js`. Conserver les mêmes coordonnées pour la carte plane, le terrain et les miniatures. Tester le zoom, le déplacement tactile, la sélection par le clavier et la perte de WebGL. Le Monde éveillé garde sa carte plane.
+
+### Chroniques et progression de lecture
+
+[Les chroniques](src/content/chronicles.ts) regroupent une sélection d’événements, de jalons et de relations pour les volumes I à IX. Les titres sont éditoriaux. Chaque ajout doit indiquer son premier volume lisible, proposer les deux langues et pointer vers une fiche accessible à cette étape. Pour une nouvelle fiche, vérifier aussi [le filtre de lecture](src/progress.tsx).
+
+Le dernier volume terminé est conservé dans `rivage-reader-v1`. La valeur initiale II correspond au périmètre historique du site. Le filtre agit sur l’interface de l’encyclopédie. Les fichiers statiques et le comparateur restent publics. Vérifier les liens directs, le passage du français à l’anglais, la recherche et les visites en revenant du volume IX au volume I. Exécuter `npm run test:e2e -- tests/journey.spec.ts` après la compilation.
+
 ### Visites 3D
 
 Les cinq scènes sont des exports Three.js autonomes. Le code React gère la fenêtre, la navigation, la comparaison et le repli sans WebGL. Les fichiers de création Blender et la compilation interne des scènes restent séparés du projet web.
@@ -66,6 +74,8 @@ Les cinq scènes sont des exports Three.js autonomes. Le code React gère la fen
 Pour une nouvelle visite, étendre `SceneId` dans [model.ts](src/content/model.ts), ajouter la configuration dans [config.ts](src/scenes/config.ts) et renseigner `scene` sur la fiche. Prévoir `docs/media/ID.html` et `docs/media/ID.jpg`. Les exports actuels chargent `scene-runes.css` et `scene-language.js`. Ce dernier est généré depuis [controls.ts](src/scenes/controls.ts). Le paramètre `?lang=fr` sélectionne la langue de la scène.
 
 La visionneuse envoie `{ conceptVisible: boolean }` quand le lecteur ouvre ou ferme la référence artistique. La Flèche renvoie `{ spireView: number }` pour les angles de 0 à 6. La visionneuse vérifie l’origine, la fenêtre émettrice et la valeur avant de modifier les liens.
+
+À chaque changement de lieu, [la visionneuse](src/scenes/Visit.tsx) remplace l’unique iframe et retire l’image d’arrivée au signal `sceneReady`. [La partition](src/scenes/score.ts) utilise Web Audio et démarre sur une action du lecteur. Vérifier le fondu entre deux lieux, la suspension en arrière-plan et la fermeture du contexte en quittant la visite. Tester Échap avec le focus dans la scène et dans la page parente.
 
 ### Visites du Rivage oublié
 
@@ -77,10 +87,11 @@ Les modules GLSL de [src/scenes](src/scenes) sont intégrés dans les exports au
 | Barrow12 | `barrow.ts` | `Ashen.html` → `ile.html` | `rivage`, `racines`, `canopee` |
 | Chateau3 | `hall.ts` | `Chateau.html` → `trone.html` | `nef`, `trone`, `galerie` |
 | Labyrinthe2 | `reef.ts` | `Visite.html` → `labyrinthe.html` | `bifurcation`, `hauteurs`, `submersion` |
+| Fleche3 | `spire.ts` | `Visite.html` → `fleche.html` | `pied`, `entree`, `sommet`, `interieur`, `abime`, `porte` |
 
 Conserver les balises de `scene-runes.css` et `scene-language.js` dans le document de l’encyclopédie lors du remplacement. Les noms autorisés par [config.ts](src/scenes/config.ts) sélectionnent la caméra dans le fragment de l’iframe et le fichier de secours `ID-vue.jpg`. Une valeur inconnue revient au plan initial `ID.jpg`.
 
-Le [comparateur bilingue](src/scenes/comparison.ts) est accessible sur [la vue des Toits](https://liag-organisation.github.io/shadow-slave/preview/rivage/?lang=fr&scene=cite&vue=toits). Son script est compilé avec le site. Seule cette page charge les captures historiques de `docs/preview/rivage/`, prises depuis le commit `73d9f30`. Le rendu actuel utilise les images de secours dans `docs/media/`. Pour les actualiser, reprendre les quatre cadrages dans l’ordre des boutons, en qualité HD à 1440 × 864, DPR 1, mouvement réduit et commandes masquées. Conserver la montée des eaux sur Submersion. Vérifier les liens avec `npm run test:e2e -- tests/shore.spec.ts`.
+Le [comparateur bilingue](src/scenes/comparison.ts) est accessible sur [la vue des Toits](https://liag-organisation.github.io/shadow-slave/preview/rivage/?lang=fr&scene=cite&vue=toits). Son script est compilé avec le site. Seule cette page charge les captures historiques de `docs/preview/rivage/`, prises depuis le commit `2b9396b` pour la Flèche et `73d9f30` pour les quatre autres lieux. Le rendu actuel utilise les images de secours dans `docs/media/`. Pour les actualiser, reprendre les sept cadrages de la Flèche ou les quatre cadrages des autres scènes dans l’ordre des boutons, en qualité HD à 1440 × 864, DPR 1, mouvement réduit et commandes masquées. Conserver la montée des eaux sur Submersion. Vérifier les liens avec `npm run test:e2e -- tests/shore.spec.ts`.
 
 ## Comparer deux rendus
 
@@ -100,7 +111,7 @@ Chaque dossier `.captures/<label>/` est local et ignoré par Git. Choisir un nom
 
 ## Compatibilité et tests
 
-Les deux éditions partagent les clés de stockage `rivage-favoris` et `rivage-language`. Conserver les liens historiques, notamment `duo.html?de=kai#volume-2`, `atlas.html#arbre-devoreur` et `fleche-cramoisie.html?visite=fleche&vue=interieur`. Les éléments personnalisés dépendent du navigateur. Les fiches et leurs liens sont précompilés en HTML.
+Les deux éditions partagent les clés de stockage `rivage-favoris`, `rivage-language` et `rivage-reader-v1`. Conserver les liens historiques, notamment `duo.html?de=kai#volume-2`, `atlas.html#arbre-devoreur` et `fleche-cramoisie.html?visite=fleche&vue=interieur`. Les éléments personnalisés dépendent du navigateur. Les fiches et leurs liens sont précompilés en HTML.
 
 | Commande | Effet |
 | --- | --- |

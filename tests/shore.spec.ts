@@ -42,17 +42,16 @@ test("the shore slider preserves the selected shot across languages and links in
   await expect(frame.getByRole("button", { name: /^Day/ })).toBeVisible();
 });
 
-test("every comparison opens the matching still without WebGL", async ({
-  page,
-}) => {
-  await page.context().addInitScript(() => {
-    HTMLCanvasElement.prototype.getContext = () => null;
-  });
-  const still = await page.context().newPage();
-  for (const scene of ["cite", "ile", "trone", "labyrinthe"]) {
+for (const scene of ["cite", "ile", "trone", "labyrinthe", "fleche"]) {
+  test("matching stills without WebGL for " + scene, async ({ page }) => {
+    await page.context().addInitScript(() => {
+      HTMLCanvasElement.prototype.getContext = () => null;
+    });
+    const still = await page.context().newPage();
+
     await page.goto("preview/rivage/?lang=fr&scene=" + scene);
     const buttons = page.locator("#views button");
-    await expect(buttons).toHaveCount(4);
+    await expect(buttons).toHaveCount(scene === "fleche" ? 7 : 4);
     for (const button of await buttons.all()) {
       await button.click();
       await page.evaluate(() =>
@@ -68,5 +67,5 @@ test("every comparison opens the matching still without WebGL", async ({
         "../media/" + image,
       );
     }
-  }
-});
+  });
+}

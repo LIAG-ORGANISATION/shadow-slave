@@ -2,6 +2,7 @@ export const en = {
   description:
     "An independent guide to Guiltythree’s Shadow Slave. Explore the atlas, characters and places of the Forgotten Shore.",
   encyclopedia: "Encyclopedia",
+  chronicles: "Chronicles",
   favorites: "Favorites",
   myFavorites: "My Favorites",
   searchShort: "Search…",
@@ -98,10 +99,11 @@ export const en = {
   light: "A golden ray rises from the base of the Gateway",
   attribution: "An independent fan encyclopedia inspired by the novel",
   scope:
-    "by Guiltythree. These entries cover the early arcs through the Forgotten Shore. The AI-generated maps and illustrations offer artistic interpretations of its places and characters.",
+    "by Guiltythree. The atlas covers the Forgotten Shore. The chronicles trace selected events through Volume IX. The AI-generated maps and illustrations offer artistic interpretations of its places and characters.",
   artNotes:
     "The six portraits of the Labyrinth and Dark City and the five panoramic paintings were created with OpenAI ImageGen. The paintings of Sunny and Nephis draw on the portraits in this guide. Reference sheets supplied by the reader inspired the designs of Cassie, Effie and Kai. Code animates the rain, mist, lighting and reflections on the sea. Costumes, accessories and scenes reflect artistic choices.",
-  privacy: "Favorites stay in this browser. The guide requires no account.",
+  privacy:
+    "Favorites and reading progress stay in this browser. The guide requires no account.",
   maze3d: "Labyrinth in 3D",
   in3dShort: "in 3D",
   language: "Language",
@@ -109,6 +111,7 @@ export const en = {
 };
 export type Messages = typeof en;
 export const fr: Messages = {
+  chronicles: "Chroniques",
   description:
     "Encyclopédie indépendante du roman Shadow Slave de Guiltythree. Atlas, personnages et lieux du Rivage oublié.",
   encyclopedia: "Encyclopédie",
@@ -208,11 +211,11 @@ export const fr: Messages = {
   light: "Un rayon d’or jaillit du socle de la Porte",
   attribution: "Encyclopédie de fans indépendante, inspirée du roman",
   scope:
-    "de Guiltythree. Les résumés couvrent les premiers arcs, jusqu’au Rivage oublié inclus. Les cartes et illustrations générées par IA proposent une interprétation libre des lieux et des personnages.",
+    "de Guiltythree. L’atlas couvre le Rivage oublié. Les chroniques retracent certains événements jusqu’au volume IX. Les cartes et illustrations générées par IA proposent une interprétation libre des lieux et des personnages.",
   artNotes:
     "Les six portraits du Labyrinthe et de la Cité sombre sont des interprétations créées avec OpenAI ImageGen. Les costumes et les accessoires comportent des choix artistiques. Les tableaux de Sunny, Nephis, Cassie, Effie et Kai dans la Cité sombre ont été créés avec OpenAI ImageGen. Les portraits du site ont servi de références pour Sunny et Nephis. Les apparences de Cassie, Effie et Kai s’inspirent de planches de dessins fournies par le lecteur. Les effets de pluie, de brume, de lumière et de reflets sur la mer sont animés par calcul. Ces scènes sont des interprétations libres.",
   privacy:
-    "Les favoris restent dans ce navigateur. Ce site ne demande aucun compte.",
+    "Les favoris et la progression de lecture restent dans ce navigateur. Ce site ne demande aucun compte.",
   maze3d: "Labyrinthe en 3D",
   in3dShort: "en 3D",
   language: "Langue",

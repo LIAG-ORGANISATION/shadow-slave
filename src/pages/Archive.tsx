@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { entries, archiveOrder, slides } from "../content/catalog";
+import { allowed, useProgress } from "../progress";
+import { entries, archiveOrder, slides as allSlides } from "../content/catalog";
 import type { Entry } from "../content/model";
 import { useEdition } from "../edition";
 import { Cards, Picture } from "../components/Entries";
@@ -10,12 +11,20 @@ import { pageUrl } from "../routes";
 
 const count = (n: number) => String(n).padStart(2, "0");
 function Featured() {
-  const { lang, t } = useEdition();
-  const [index, setIndex] = useState(0);
+  const { lang, t, media } = useEdition();
+  const { limit } = useProgress();
+  const slides = allSlides.filter(([id]) => allowed(id, limit));
+  const [position, setIndex] = useState(0);
+  const index = position % slides.length;
   const move = (step: number) =>
     setIndex((i) => (i + slides.length + step) % slides.length);
   return (
     <section className="hero" aria-label={t.featured}>
+      <div className="prologue" aria-hidden="true">
+        <img src={media + "sceau.svg"} alt="" />
+        <span>Shadow Slave</span>
+        <small>{t.shore}</small>
+      </div>
       <div aria-live="polite">
         {slides.map(([id, text], i) => (
           <div className="slide" key={id} hidden={i !== index}>
@@ -34,7 +43,7 @@ function Featured() {
           </div>
         ))}
       </div>
-      <div className="slideNav">
+      <div className="slideNav" hidden={slides.length < 2}>
         <span id="counter">{count(index + 1)}</span>
         <i />
         {count(slides.length)}
@@ -52,9 +61,11 @@ export function Archive() {
   const { page, t } = useEdition();
   const favorites = page === "favoris";
   const { ids } = useFavorites();
+  const { limit } = useProgress();
   const [filter, setFilter] = useState<Entry["kind"] | "all">("all");
   const list = archiveOrder.filter(
     (id) =>
+      allowed(id, limit) &&
       (!favorites || ids.has(id)) &&
       (filter === "all" || entries[id].kind === filter),
   );

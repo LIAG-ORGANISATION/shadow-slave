@@ -6,7 +6,7 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "dev": "tsx watch --include src/scenes/controls.ts --include src/client.tsx scripts/dev.ts",
+    "dev": "tsx watch --include src/scenes/controls.ts --include src/scenes/relief.ts --include src/client.tsx scripts/dev.ts",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && tsx scripts/build.tsx",
     "test": "tsx --test tests/*.test.ts",
@@ -21,13 +21,15 @@
   "dependencies": {
     "lucide-react": "^1.91.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "esbuild": "^0.28.2",
     "prettier": "^3.10.2",
     "sirv": "^3.0.2",

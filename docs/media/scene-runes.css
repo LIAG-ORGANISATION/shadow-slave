@@ -8,3 +8,4 @@ main button,main select{font-family:Cinzel,serif;letter-spacing:.025em;font-size
 main button.on,main button:hover,main button:focus-visible,main select:hover{color:#ffe4ad;border-radius:2px;background:radial-gradient(ellipse at bottom,#805a2e8a,transparent);box-shadow:inset 0 -1px #ffd893;text-shadow:0 0 12px #f2b34d}
 .panorama aside{box-shadow:none}
 @media(max-width:850px){main button,main select{font-size:11px;letter-spacing:0}main h1:after{width:98px;height:16px}}
+main[hidden]{display:none!important}

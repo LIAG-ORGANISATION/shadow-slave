@@ -19,6 +19,8 @@ export const conceptIds = [
   "defaut",
   "porte",
   "souvenir",
+  "echo",
+  "attribut",
 ] as const;
 export const entryIds = [...placeIds, ...cast, ...conceptIds] as const;
 export type PlaceId = (typeof placeIds)[number];

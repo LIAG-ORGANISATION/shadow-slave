@@ -49,6 +49,35 @@
 
   const ui = document.querySelector("main");
   if (!ui) return;
+  if (parent !== window) {
+    function notify() {
+      if (!document.querySelector(".ready nav")) return;
+      observer.disconnect();
+      parent.postMessage({ sceneReady: true }, location.origin);
+    }
+    const observer = new MutationObserver(notify);
+    observer.observe(document.documentElement, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    notify();
+    window.addEventListener("message", (e) => {
+      if (
+        e.origin === location.origin &&
+        e.source === parent &&
+        typeof e.data?.immersive === "boolean"
+      ) {
+        ui.hidden = e.data.immersive;
+      }
+    });
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && ui.hidden) {
+        event.preventDefault();
+        parent.postMessage({ restoreInterface: true }, location.origin);
+      }
+    });
+  }
   if (fr) {
     const area = ui.querySelector("small");
     if (area?.textContent?.trim() === "FORGOTTEN SHORE")

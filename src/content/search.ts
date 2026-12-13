@@ -10,9 +10,10 @@ export const normalize = (text: string) =>
 const index = entryIds.map((id) => {
   const entry = entries[id];
   const titles = normalize(entry.en.name + " " + entry.fr.name);
-  const text = (lang: Locale) => {
+  const text = (lang: Locale, includeSecond = true) => {
     const { tag, summary, heading, body } = entry[lang];
-    const second = entry.kind === "character" ? entry[lang].second : null;
+    const second =
+      entry.kind === "character" && includeSecond ? entry[lang].second : null;
     return [
       tag,
       summary,
@@ -27,13 +28,14 @@ const index = entryIds.map((id) => {
   return {
     id,
     titles,
+    early: normalize([titles, text("en", false), text("fr", false)].join(" ")),
     full: normalize([titles, text("en"), text("fr"), film].join(" ")),
   };
 });
-export function search(input: string) {
+export function search(input: string, limit = 2) {
   const term = normalize(input);
   return index
-    .filter((e) => e.full.includes(term))
+    .filter((e) => (limit < 2 ? e.early : e.full).includes(term))
     .sort(
       (a, b) =>
         Number(b.titles.includes(term)) - Number(a.titles.includes(term)),

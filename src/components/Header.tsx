@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { BookOpen, Map, Bookmark, Search, X } from "lucide-react";
+import { allowed, useProgress } from "../progress";
+import { BookOpen, ScrollText, Map, Bookmark, Search, X } from "lucide-react";
 import { Languages, useEdition } from "../edition";
 import { entries } from "../content/catalog";
 import { search } from "../content/search";
@@ -8,7 +9,8 @@ import { Modal } from "./Modal";
 function Finder({ close }: { close: () => void }) {
   const { t, lang } = useEdition();
   const [term, setTerm] = useState("");
-  const results = search(term);
+  const { limit } = useProgress();
+  const results = search(term, limit).filter((id) => allowed(id, limit));
   return (
     <Modal
       id="finder"
@@ -92,6 +94,7 @@ export function Header() {
               [
                 ["index", BookOpen, t.encyclopedia],
                 ["atlas", Map, "Atlas"],
+                ["chroniques", ScrollText, t.chronicles],
                 ["favoris", Bookmark, t.favorites],
               ] as const
             ).map(([id, Icon, label]) => (

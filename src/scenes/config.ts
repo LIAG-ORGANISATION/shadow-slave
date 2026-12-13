@@ -67,7 +67,7 @@ const cameraIds: Partial<Record<SceneId, readonly string[]>> = {
   ile: ["rivage", "racines", "canopee"],
   trone: ["nef", "trone", "galerie"],
   labyrinthe: ["bifurcation", "hauteurs", "submersion"],
-  fleche: ["interieur"],
+  fleche: ["pied", "entree", "sommet", "interieur", "abime", "porte"],
 };
 export function sceneAssets(id: SceneId, lang: Locale, view: string | null) {
   const angle = view && cameraIds[id]?.includes(view) ? view : "";
@@ -78,7 +78,10 @@ export function sceneAssets(id: SceneId, lang: Locale, view: string | null) {
       (lang === "fr" ? "?lang=fr" : "") +
       (angle ? "#" + angle : ""),
     still: id + (angle ? "-" + angle : "") + ".jpg",
-    initial: angle === "interieur" ? 4 : 0,
+    initial:
+      id === "fleche" && angle
+        ? (cameraIds.fleche?.indexOf(angle) ?? -1) + 1
+        : 0,
   };
 }
 export const linkUrl = ({ id, visit }: Link) =>

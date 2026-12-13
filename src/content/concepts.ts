@@ -2,6 +2,48 @@ import type { ConceptId } from "./ids";
 import type { Concept } from "./model";
 
 export const concepts: Record<ConceptId, Concept> = {
+  attribut: {
+    kind: "concept",
+    icon: "Sparkles",
+    links: ["aspect", "defaut", "sunny"],
+    en: {
+      name: "Attribute",
+      tag: "Trait",
+      summary:
+        "An Attribute describes an inherent quality of a person or creature. It may change how they perceive the world or how the world responds to them.",
+      heading: "Fated",
+      body: "Sunny bears the Attribute Fated. Extraordinary encounters follow him, but the Spell gives no assurance that any of them will be fortunate. His Aspect governs a different question, what he can do with his shadow.",
+    },
+    fr: {
+      name: "Attribut",
+      tag: "Trait",
+      summary:
+        "Un Attribut décrit une qualité propre à une personne ou à une créature. Il peut modifier sa perception du monde ou la façon dont le monde réagit à sa présence.",
+      heading: "Fated",
+      body: "Sunny porte l’Attribut Fated. Il multiplie les rencontres extraordinaires, sans que le Sortilège lui garantisse qu’elles seront heureuses. Son Aspect détermine ce qu’il peut faire avec son ombre.",
+    },
+  },
+  echo: {
+    kind: "concept",
+    icon: "Moon",
+    links: ["souvenir", "aspect", "premier-cauchemar"],
+    en: {
+      name: "Echo",
+      tag: "Companion",
+      summary:
+        "On rare occasions the Spell grants an Echo of a defeated creature. Its owner can summon a replica that retains the creature’s form and many of its capabilities.",
+      heading: "An empty likeness",
+      body: "An Echo follows its owner’s commands. Its familiar movements can make it seem alive, but it lacks the original creature’s soul. The difference matters when a task demands judgment.",
+    },
+    fr: {
+      name: "Écho",
+      tag: "Compagnon",
+      summary:
+        "Dans de rares cas, le Sortilège accorde l’Écho d’une créature vaincue. Son propriétaire peut invoquer une réplique qui conserve sa forme et nombre de ses facultés.",
+      heading: "Une présence sans âme",
+      body: "L’Écho obéit aux ordres de son propriétaire. Ses mouvements familiers donnent parfois l’impression qu’il vit encore, mais il lui manque l’âme de la créature d’origine. La différence se révèle quand il faut prendre une initiative.",
+    },
+  },
   "premier-cauchemar": {
     kind: "concept",
     links: ["academie-des-eveilles", "porte", "peripherie"],
@@ -88,7 +130,7 @@ export const concepts: Record<ConceptId, Concept> = {
   },
   souvenir: {
     kind: "concept",
-    links: ["sunny", "premier-cauchemar"],
+    links: ["sunny", "premier-cauchemar", "echo", "attribut"],
     icon: "Gem",
     fr: {
       name: "Souvenir",

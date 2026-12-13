@@ -1,3 +1,4 @@
+import * as spire from "../src/scenes/spire";
 import * as hall from "../src/scenes/hall";
 import * as barrow from "../src/scenes/barrow";
 import * as reef from "../src/scenes/reef";
@@ -109,6 +110,7 @@ test("the published shore exports contain the latest shaders", () => {
   for (const [id, source] of Object.entries({
     cite: { ...cityAtmosphere, ...cityArchitecture },
     ile: barrow,
+    fleche: spire,
     trone: hall,
     labyrinthe: reef,
   })) {
@@ -143,4 +145,42 @@ test("deep links to the shore select matching 3D and still cameras", () => {
       assert.ok(existsSync("docs/media/" + assets.still));
     }
   }
+});
+test("the seven Crimson Spire cameras keep their own concept and fallback", () => {
+  ["", "pied", "entree", "sommet", "interieur", "abime", "porte"].forEach(
+    (view, index) => {
+      const { frame, still, initial } = sceneAssets("fleche", "fr", view);
+      assert.equal(initial, index);
+      assert.equal(frame, "fleche.html?lang=fr" + (view ? "#" + view : ""));
+      assert.ok(existsSync("docs/media/" + still));
+    },
+  );
+});
+
+import { bonds, episodes, paths, numerals } from "../src/content/chronicles";
+import { allowed, parseLimit } from "../src/progress";
+test("reading limits and chronology use complete volumes and both languages", () => {
+  assert.equal(parseLimit(null), 2);
+  assert.equal(parseLimit("10"), 2);
+  assert.equal(parseLimit("2.7"), 2);
+  assert.equal(parseLimit("9"), 9);
+  assert.deepEqual(
+    episodes.map((e) => e.volume),
+    numerals.map((_, i) => i + 1),
+  );
+  for (const event of episodes) {
+    assert.ok(allowed(event.focus, event.volume));
+    for (const lang of ["fr", "en"] as const)
+      assert.ok(event[lang].every((text) => text.length > 0));
+  }
+  for (const bond of bonds) {
+    assert.ok(bond.pair.every((id) => allowed(id, bond.since)));
+    assert.ok(bond.en && bond.fr);
+  }
+  for (const stages of Object.values(paths))
+    assert.ok(
+      stages.every(
+        (s, i) => s.since > (stages[i - 1]?.since ?? 0) && s.since <= 9,
+      ),
+    );
 });

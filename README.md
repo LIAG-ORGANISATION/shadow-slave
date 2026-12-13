@@ -1,8 +1,12 @@
 # Shadow Slave · Forgotten Shore
 
-A bilingual fan encyclopedia of Guiltythree’s *Shadow Slave*. Explore the Forgotten Shore through 21 entries, an illustrated atlas, five WebGL scenes and a gallery of animated portraits.
+A bilingual fan encyclopedia of Guiltythree’s *Shadow Slave*. Explore the Forgotten Shore through 23 entries, an interactive relief atlas, five WebGL scenes, a gallery of animated portraits and a bilingual reading timeline.
 
 [English](https://liag-organisation.github.io/shadow-slave/) · [Français](https://liag-organisation.github.io/shadow-slave/fr/) · [Guide de développement en français](CONTRIBUTING.md) · [Agent skills](SKILLS.md)
+
+[Explore the atlas](https://liag-organisation.github.io/shadow-slave/atlas.html) or open the [Chronicles](https://liag-organisation.github.io/shadow-slave/chroniques.html) to select your last completed volume. The timeline covers selected events in volumes I–IX. The default is II. The reading limit applies to the encyclopedia interface. Standalone previews and public assets can contain spoilers.
+
+Inside a visit, the compass switches locations. Enable the speaker for a score and ambience specific to each location. Hide the controls for a clean view and press Escape to bring them back.
 
 ## Local development
 
@@ -17,7 +21,7 @@ Open <http://127.0.0.1:4173/shadow-slave/>. The development server watches TypeS
 
 ## Architecture
 
-React renders a full HTML document for each page and locale at build time. The client hydrates the same component tree. Regular links work on GitHub Pages, including bookmarked `.html` addresses. English is the default and French uses `fr/`. The URL carries the selected entry, volume, gallery portrait and scene. Browser storage holds the language preference and favorites.
+React renders a full HTML document for each page and locale at build time. The client hydrates the same component tree. Regular links work on GitHub Pages, including bookmarked `.html` addresses. English is the default and French uses `fr/`. The URL carries the selected entry, volume, gallery portrait and scene. Browser storage holds the language preference, favorites and last completed volume.
 
 | Area | Source |
 | --- | --- |
@@ -29,7 +33,7 @@ React renders a full HTML document for each page and locale at build time. The c
 | Static rendering and local HTTP server | [scripts](scripts) |
 | Data integrity and browser tests | [tests](tests) |
 
-[Compare the four updated scenes](https://liag-organisation.github.io/shadow-slave/preview/rivage/?lang=en&scene=cite&vue=toits) at matching camera angles. Drag the divider or use the arrow keys, then choose **Explore in 3D** to open that view.
+[Compare all five scenes](https://liag-organisation.github.io/shadow-slave/preview/rivage/?lang=en&scene=fleche&vue=abime) across 23 matching camera angles. Drag the divider or use the arrow keys, then choose **Explore in 3D** to open that view.
 
 The five precompiled Three.js scenes in `docs/media/` load in iframes on demand. The React viewer releases the frame when closed. A still image is available when WebGL 2 is unavailable. The gallery respects reduced motion and loads video for the selected character only.
 
@@ -54,7 +58,7 @@ Codex discovers the repository's [skills](SKILLS.md) in `.agents/skills/`. Run `
 
 GitHub Pages serves **main → /docs**. Run `npm run check` and commit the regenerated output together with source changes. Check the production version locally with `npm run preview`. GitHub Pages serves the committed files directly.
 
-- Generated files are `docs/*.html`, `docs/fr/*.html`, `docs/app.js` and `docs/media/scene-language.js`.
+- Generated files are `docs/*.html`, `docs/fr/*.html`, `docs/app.js`, `docs/media/scene-language.js`, `docs/media/relief.js` and `docs/preview/rivage/comparison.js`.
 - **Keep the rest of `docs/`.** It contains the original styles, illustrations, fonts, video, compiled scenes, license files and `.nojekyll`.
 
 ## Credits

@@ -46,6 +46,19 @@ const editions = [
       submersion: fr ? "Submersion" : "Flood",
     },
   },
+  {
+    id: "fleche",
+    name: fr ? "Flèche cramoisie" : "Crimson Spire",
+    shots: {
+      "": fr ? "Approche" : "Approach",
+      pied: fr ? "Au pied" : "Base",
+      entree: fr ? "Entrée" : "Entrance",
+      sommet: fr ? "Sommet" : "Summit",
+      interieur: fr ? "Escalier" : "Stairs",
+      abime: fr ? "Abîme" : "Abyss",
+      porte: fr ? "Porte" : "Gateway",
+    },
+  },
 ] as const satisfies readonly {
   id: SceneId;
   name: string;

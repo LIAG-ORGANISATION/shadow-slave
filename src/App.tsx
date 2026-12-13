@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { Progress, useProgress, allowed, readerBoot, Locked } from "./progress";
+import { Chronicle } from "./pages/Chronicle";
 import { Header } from "./components/Header";
 import { FavoritesProvider } from "./components/Favorites";
 import { VisitProvider } from "./scenes/Visit";
@@ -22,10 +24,14 @@ function LegacyGallery() {
 }
 function Content() {
   const { page } = useEdition();
-  if (isEntry(page)) return <EntryPage id={page} />;
+  const { limit } = useProgress();
+  if (isEntry(page))
+    return allowed(page, limit) ? <EntryPage id={page} /> : <Locked />;
   switch (page) {
     case "atlas":
       return <Atlas />;
+    case "chroniques":
+      return <Chronicle />;
     case "credits":
       return <Credits />;
     case "index":
@@ -39,7 +45,9 @@ function Content() {
 }
 function Layout() {
   const { page, t } = useEdition();
-  if (page === "duo" || page === "vestiaire") return <Content />;
+  const { limit } = useProgress();
+  if (page === "duo" || page === "vestiaire")
+    return limit < 2 ? <Locked /> : <Content />;
   return (
     <FavoritesProvider>
       <VisitProvider>
@@ -61,9 +69,10 @@ export function App({ lang, page }: Edition) {
   const { title, description } = metadata(page, lang);
   const prefix = base(lang);
   return (
-    <html lang={lang} data-page={page}>
+    <html suppressHydrationWarning lang={lang} data-page={page}>
       <head>
         <meta charSet="utf-8" />
+        <script dangerouslySetInnerHTML={{ __html: readerBoot }} />
         <meta
           name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover"
@@ -77,6 +86,7 @@ export function App({ lang, page }: Edition) {
           href={prefix + (page === "duo" ? "tableaux.css" : "style.css")}
         />
         <link rel="stylesheet" href={prefix + "runes.css"} />
+        <link rel="stylesheet" href={prefix + "journey.css"} />
         {(["en", "fr"] as const).map((target) => (
           <link
             key={target}
@@ -88,7 +98,9 @@ export function App({ lang, page }: Edition) {
       </head>
       <body>
         <EditionContext.Provider value={{ lang, page }}>
-          <Layout />
+          <Progress>
+            <Layout />
+          </Progress>
         </EditionContext.Provider>
         <script type="module" src={prefix + "app.js"} />
       </body>
