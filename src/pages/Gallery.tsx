@@ -4,7 +4,6 @@ import {
   useEffectEvent,
   useRef,
   useState,
-  type CSSProperties,
 } from "react";
 import { ArrowLeft, ArrowRight, Maximize, Pause, Play } from "lucide-react";
 import { Languages, useEdition, useHash } from "../edition";
@@ -74,29 +73,28 @@ function Painting({ id, motion, visible, onError, onBlocked }: PaintingProps) {
     };
   }, [ready, motion, visible, file, onBlocked]);
   return (
-    <figure
-      className={ready ? "current" : ""}
-      style={{ "--anchor": film.anchor } as CSSProperties}
-    >
-      <img
-        src={file + ".webp"}
-        alt={film.alt[lang]}
-        onLoad={() => setReady(true)}
-        onError={() => setReady(true)}
-      />
-      <video
-        ref={video}
-        className={playing && motion ? "ready" : ""}
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
-        onPlaying={() => setPlaying(true)}
-        onError={() => {
-          setPlaying(false);
-          onError();
-        }}
-      />
+    <figure className={ready ? "current" : ""} data-portrait={id}>
+      <div className="painting">
+        <img
+          src={file + ".webp"}
+          alt={film.alt[lang]}
+          onLoad={() => setReady(true)}
+          onError={() => setReady(true)}
+        />
+        <video
+          ref={video}
+          className={playing && motion ? "ready" : ""}
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+          onPlaying={() => setPlaying(true)}
+          onError={() => {
+            setPlaying(false);
+            onError();
+          }}
+        />
+      </div>
     </figure>
   );
 }
@@ -160,14 +158,13 @@ export function Gallery() {
     <main className={full ? "full" : ""}>
       <div id="wall">
         {previous && (
-          <figure
-            aria-hidden
-            className="current"
-            style={
-              { "--anchor": character(previous).film.anchor } as CSSProperties
-            }
-          >
-            <img src={media + character(previous).film.file + ".webp"} alt="" />
+          <figure aria-hidden className="current" data-portrait={previous}>
+            <div className="painting">
+              <img
+                src={media + character(previous).film.file + ".webp"}
+                alt=""
+              />
+            </div>
           </figure>
         )}
         {id && (

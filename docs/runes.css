@@ -28,7 +28,7 @@ body>header{background:linear-gradient(180deg,#12131b,#0d0e14);border-bottom-col
 .languages a{display:grid;place-items:center;min-height:40px;padding:0 5px;color:#c1bbc0;font:14px/1 var(--engraved);letter-spacing:.09em}
 .languages [aria-current],.languages a:hover{color:#ffe0a6;text-shadow:0 0 7px #f5ad5299,0 0 18px #ee9e4977}
 .languages [aria-current]{background:radial-gradient(ellipse at center,#ffb0471c,transparent 71%)}
-h1,h2,h3,.art-bar,.eras button,.tableau-link span,.dossier .title h1{
+h1,h2,h3,.art-bar,.eras button,.dossier .title h1{
  font-family:var(--display);font-weight:600;letter-spacing:-.018em;line-height:1.04;text-wrap:balance
 }
 .intro h1,.title h1,.dossier .title h1,.tabs h1,.tabs h2,.credits h1,.related,main:has(#wall) h1{
@@ -48,7 +48,7 @@ h1,h2,h3,.art-bar,.eras button,.tableau-link span,.dossier .title h1{
 .title h1,.credits h1{font-size:clamp(44px,4.35vw,84px)}
 .title h1,.dossier .title h1{min-width:0;overflow-wrap:anywhere}
 .card h3{font-size:clamp(23px,2.1vw,36px);line-height:1.02;text-shadow:0 2px 6px #000b}
-.card,.plate,.diptych,.tableau-link,.city-portrait{border-radius:2px}
+.card,.plate{border-radius:2px}
 .card a:after,.plate:after{border-radius:2px;border-color:#f8cc8936}
 .card:is(:hover,:focus-within){box-shadow:0 0 22px #ffc26120}
 .card .pic{transition:transform .65s ease}
@@ -86,7 +86,7 @@ h1,h2,h3,.art-bar,.eras button,.tableau-link span,.dossier .title h1{
  background:transparent;color:#211617;filter:drop-shadow(0 0 10px #ffae403b)
 }
 :is(.actions>*,.plate .visit,#compare,.lens,#animate,#back):is(:hover,:focus-visible),
-:is(.city-portrait,#enlarge):hover .lens{
+.city-portrait:hover .lens{
  filter:drop-shadow(0 0 5px #ffc16b83) drop-shadow(0 0 14px #f6a63e47) brightness(1.12)
 }
 .actions svg,.visit svg,.cast-links svg,.slideNav svg,.save svg,.maplink svg,.tools svg{filter:drop-shadow(0 0 5px #f7b75266)}

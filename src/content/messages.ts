@@ -101,7 +101,7 @@ export const en = {
   scope:
     "by Guiltythree. The atlas covers the Forgotten Shore. The chronicles trace selected events through Volume IX. The AI-generated maps and illustrations offer artistic interpretations of its places and characters.",
   artNotes:
-    "The six portraits of the Labyrinth and Dark City and the five panoramic paintings were created with OpenAI ImageGen. The paintings of Sunny and Nephis draw on the portraits in this guide. Reference sheets supplied by the reader inspired the designs of Cassie, Effie and Kai. Code animates the rain, mist, lighting and reflections on the sea. Costumes, accessories and scenes reflect artistic choices.",
+    "The five gouache and ink portraits and the three pairs of volume illustrations were generated with OpenAI ImageGen using the reader’s visual references. The costumes and settings are artistic interpretations. Code adds rain, shifting light, embers, sea reflections and mist to the gallery portraits.",
   privacy:
     "Favorites and reading progress stay in this browser. The guide requires no account.",
   maze3d: "Labyrinth in 3D",
@@ -213,7 +213,7 @@ export const fr: Messages = {
   scope:
     "de Guiltythree. L’atlas couvre le Rivage oublié. Les chroniques retracent certains événements jusqu’au volume IX. Les cartes et illustrations générées par IA proposent une interprétation libre des lieux et des personnages.",
   artNotes:
-    "Les six portraits du Labyrinthe et de la Cité sombre sont des interprétations créées avec OpenAI ImageGen. Les costumes et les accessoires comportent des choix artistiques. Les tableaux de Sunny, Nephis, Cassie, Effie et Kai dans la Cité sombre ont été créés avec OpenAI ImageGen. Les portraits du site ont servi de références pour Sunny et Nephis. Les apparences de Cassie, Effie et Kai s’inspirent de planches de dessins fournies par le lecteur. Les effets de pluie, de brume, de lumière et de reflets sur la mer sont animés par calcul. Ces scènes sont des interprétations libres.",
+    "Les cinq portraits au style gouache et encre et les trois diptyques des volumes ont été générés avec OpenAI ImageGen à partir des références visuelles du lecteur. Les costumes et les décors sont des interprétations libres. La pluie, la lumière, les braises, les reflets sur la mer et la brume sont animés par calcul.",
   privacy:
     "Les favoris et la progression de lecture restent dans ce navigateur. Ce site ne demande aucun compte.",
   maze3d: "Labyrinthe en 3D",

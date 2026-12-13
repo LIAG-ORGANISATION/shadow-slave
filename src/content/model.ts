@@ -25,7 +25,6 @@ export type Character = Base &
     icon: "Moon" | "Flame" | "Eye" | "Bird" | "Sword";
     film: {
       file: string;
-      anchor: string;
       title: string;
       alt: Localized<string>;
     };

@@ -1110,18 +1110,33 @@ dialog::backdrop {
 .art-sunny{--art:url(media/sunny.webp)}
 .art-nephis{--art:url(media/nephis.webp)}
 .art-cassie{--art:url(media/cassie.webp)}
-.card .pic:is(.art-sunny,.art-nephis,.art-cassie):before{background-image:var(--art);background-size:201% auto;background-position:left 28%}
+.pic.portrait{background-position:50% 20%}
+/* In the character filter, show the full portrait instead of cropping the shoulders. */
+.archive .grid:not(:has(.pic:not(.portrait))) .card {
+  aspect-ratio: 4/5;
+}
+.archive .grid:not(:has(.pic:not(.portrait))) .portrait {
+  background-position: center top;
+}
+@media (min-width: 1000px) {
+  .archive .grid:not(:has(.pic:not(.portrait))) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
 .cast-head,.cast-list,.cast-links,.cast-links>*,.art-bar,.lens{display:flex;align-items:center}
 .cast-head{justify-content:space-between}
 .cast-list{gap:clamp(16px,3vw,48px);font-size:16px;color:var(--muted)}
 .cast-list a{padding:10px 0}
 .cast-list [aria-current]{color:var(--gold);box-shadow:0 1px var(--gold)}
 .folio{display:grid;grid-template-columns: minmax(0, .95fr) minmax(0,1.05fr);gap:clamp(36px,6vw,105px);align-items:center}
-.art-stack{width:100%;max-width:620px;justify-self:center}
-#enlarge,.diptych{display:block;width:100%;position:relative}
-.diptych,.art-wide{background:var(--art) left center/200% 100% no-repeat;aspect-ratio:3/4}
-.diptych{border-radius:4px;box-shadow:0 0 0 1px #e4c28b40}
-[data-volume="2"] :is(.diptych,.art-wide){background-position:right center}
+.art-stack{width:100%;max-width:620px;justify-self:center;position:relative;overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px #e4c28b40}
+.art-stack img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top}
+#enlarge{display:grid;place-items:center;position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:#0b0c11bf;color:#fff4d8;border:1px solid #e4c28b70}
+#enlarge:hover{background:#16121c;color:var(--gold)}
+#enlarge svg{width:20px}
+#art-modal img{display:block;max-width:95vw;max-height:calc(96dvh - 60px);margin:auto}
+.art-wide{background:var(--art) left center/200% 100% no-repeat;aspect-ratio:3/4}
+[data-volume="2"] .art-wide{background-position:right center}
 .lens{color:#fff3dc;position:absolute;bottom:18px;right:18px;padding:9px 14px;gap:8px;font-size:14px;background:#0a0a0dba;border:1px solid #e4c28b59;border-radius:4px}
 .lens svg{width:16px}
 .dossier{max-width:670px}
@@ -1159,20 +1174,7 @@ dialog::backdrop {
  .eras{margin:20px 0}
 }
 @media(max-width:380px){.cast-head .back svg{display:none}.cast-list{gap:10px}.art-bar{padding-inline:7px;gap:9px}}
-.tableau-link{display:block;position:relative;isolation:isolate;margin-top:44px;overflow:hidden;background:#101119}
-.tableau-link img{display:block;width:100%;height:clamp(240px,30vw,460px);object-fit:cover;object-position:58% 32%}
-.tableau-link:after{content:"";position:absolute;inset:0;background:linear-gradient(24deg,#050608ec,transparent 58%)}
-.tableau-link span{position:absolute;z-index:1;bottom:10%;left:5%;font:clamp(23px,3vw,44px) Georgia,serif;text-shadow:0 2px 6px black}
-.tableau-link em{font:15px Plex;display:block;margin-top:8px;color:#ffe1b3}
-.tableau-link svg{display:block;width:30px;height:30px;margin-bottom:12px}
-.tableau-link:hover span{color:var(--gold)}
-
-.art-effie{--art:url(media/tableau-Effie.webp);--focus:64%}
-.art-kai{--art:url(media/tableau-Kai.webp);--focus:61%}
-.card .pic:is(.art-effie,.art-kai):before{background-image:var(--art);background-size:cover;background-position:var(--focus) 25%}
-.city-portrait{display:block;position:relative;overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px #e4c28b40}
-.city-portrait img{display:block;aspect-ratio:3/4;width:100%;object-fit:cover;object-position:67% 30%}
-.city-portrait[href*="kai"] img{object-position:62% 30%}
+.city-portrait{display:block;position:relative}
 .city-portrait:hover .lens{color:var(--gold);border-color:var(--gold)}
 @media(max-width:620px){
  .cast-head{flex-direction:column;align-items:flex-start;gap:8px}

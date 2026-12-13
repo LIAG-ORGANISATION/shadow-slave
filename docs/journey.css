@@ -95,6 +95,7 @@ html[data-reading-pending] body{visibility:hidden}
 .chapter{isolation:isolate;position:relative;overflow:hidden;background:#0e1016;display:grid;align-items:center;min-height:clamp(320px,29vw,460px);border-block:1px solid #d3a85966}
 .chapter img,.chapter:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 32%;z-index:-2}
 .chapter:before{content:"";background:linear-gradient(90deg,#090a0efa,#090a0ede 33%,#08091330 69%,#08081005),linear-gradient(transparent 62%,#090a0ea6);z-index:-1}
+.chapter:not([data-volume="1"]) img{left:auto;width:47%;object-position:center 25%;mask-image:linear-gradient(to right,transparent,#000 36%)}
 .chapter section{padding:clamp(22px,3.7vw,55px);width:min(60%,760px)}
 .chapter p,.glossary p,.branches,.locked p{font:clamp(17px,1.3vw,20px)/1.58 var(--book);color:#ded6cf;margin:0}
 .guard-note{font:14px/1.5 var(--book);color:var(--muted);margin:14px 0}
@@ -116,7 +117,7 @@ html[data-reading-pending] body{visibility:hidden}
 @media(min-width:1101px){.bar nav{gap:clamp(13px,1.45vw,27px)}.bar{gap:1.4vw}}
 @media(min-width:721px) and (max-width:1220px){.bar nav svg{display:none}.bar nav{gap:12px}.bar nav a{font-size:12px}.brand{font-size:16px}}
 @media(max-width:850px){
- .chapter section{width:75%}
+ .chapter section{width:66%}
  .branches{grid-template-columns:1fr;gap:36px}
  .chronicles .book-head{display:grid}
  .bar nav a{font-size:11px;gap:3px}
@@ -129,6 +130,7 @@ html[data-reading-pending] body{visibility:hidden}
  .volume-line button{font-size:13px}
  .chapter section{padding:135px 15px 20px;width:100%}
  .chapter img{height:250px;object-position:65% top}
+ .chapter:not([data-volume="1"]) img{width:100%;object-position:center 29%;mask-image:none}
  .chapter:before{background:linear-gradient(transparent 38px,#0e1016c9 152px,#0e1016 251px)}
  .cast-choices{gap:5px 16px}
  .cast-choices button{font-size:13px}

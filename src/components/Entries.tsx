@@ -33,6 +33,7 @@ export const icons = {
 const categories = { place: MapPin, character: UserRound, concept: BookOpen };
 export function Picture({ id }: { id: EntryId }) {
   const entry = entries[id];
+  const { media } = useEdition();
   if (entry.kind === "concept") {
     const Icon = icons[entry.icon];
     return (
@@ -41,10 +42,13 @@ export function Picture({ id }: { id: EntryId }) {
       </div>
     );
   }
+  if (entry.kind === "place")
+    return <div aria-hidden className={"pic " + entry.art} />;
   return (
     <div
       aria-hidden
-      className={"pic " + (entry.kind === "place" ? entry.art : "art-" + id)}
+      className="pic portrait"
+      style={{ backgroundImage: "url(" + media + entry.film.file + ".webp)" }}
     />
   );
 }

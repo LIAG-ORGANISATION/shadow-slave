@@ -8,11 +8,10 @@ export const characters: Record<CastId, Character> = {
     icon: "Moon",
     film: {
       file: "tableau-Sunny",
-      anchor: "66%",
       title: "Lost from Light",
       alt: {
-        fr: "Sunny sous la pluie devant les arches de la Cité sombre au clair de lune.",
-        en: "Sunny in the rain before the moonlit arches of the Dark City.",
+        fr: "Sunny esquisse un sourire de côté, emmitouflé dans une cape noire rapiécée de fil rouge.",
+        en: "Sunny glances sideways with a faint smile, wrapped in a black cloak mended with red thread.",
       },
     },
     female: false,
@@ -57,11 +56,10 @@ export const characters: Record<CastId, Character> = {
     icon: "Flame",
     film: {
       file: "tableau-Nephis",
-      anchor: "57%",
       title: "Changing Star",
       alt: {
-        fr: "Nephis tient une flamme blanche dans sa main. Le soleil perce les nuages derrière les ruines.",
-        en: "Nephis holds a white flame. Sunlight breaks through the clouds behind the ruins.",
+        fr: "Les cheveux argentés de Nephis sont noués sur sa nuque. Elle baisse les yeux, le visage tendu.",
+        en: "Nephis lowers her eyes, her jaw tense and her silver hair tied at the nape.",
       },
     },
     female: true,
@@ -72,7 +70,7 @@ export const characters: Record<CastId, Character> = {
         "Héritière du clan de la Flamme immortelle, Nephis parle peu. Ses flammes blanches peuvent guérir les blessures, mais chaque usage lui inflige une douleur terrible. Sur le Rivage, elle avance avec une détermination que Sunny peine à comprendre.",
       heading: "Le prix des flammes",
       body: "Sunny observe très tôt la maîtrise avec laquelle Nephis supporte la douleur. Sa réserve rend parfois difficile de savoir ce qu’un simple geste de soin vient de lui coûter.",
-      caption: "La flamme blanche",
+      caption: "Après la flamme",
       alt: "Nephis aux cheveux d’argent, une flamme blanche au creux de la main",
       second: {
         heading: "La voix de la colonie",
@@ -89,7 +87,7 @@ export const characters: Record<CastId, Character> = {
         "The heir to the Immortal Flame clan speaks little. Her white flames can heal wounds, but every use causes her terrible pain. On the Shore, she moves with a determination Sunny struggles to understand.",
       heading: "The cost of fire",
       body: "Sunny soon notices how well Nephis bears pain. Behind her composure, it can be hard to tell what a simple act of healing has cost her.",
-      caption: "White Flame",
+      caption: "After the Flame",
       alt: "Silver-haired Nephis holding a white flame",
       second: {
         heading: "A voice for the settlement",
@@ -106,11 +104,10 @@ export const characters: Record<CastId, Character> = {
     icon: "Eye",
     film: {
       file: "tableau-Cassie",
-      anchor: "66%",
       title: "Song of the Fallen",
       alt: {
-        fr: "Cassie, les yeux couverts d’un bandeau bleu, écoute la mer devant les arches noyées dans la brume.",
-        en: "Cassie wears a blue blindfold and listens to the sea as mist swallows the arches.",
+        fr: "Une tresse blonde sur sa cape indigo, Cassie tourne la tête, les yeux couverts d’un bandeau bleu.",
+        en: "Blindfolded Cassie turns her head, a blonde braid resting on her indigo cloak.",
       },
     },
     female: true,
@@ -155,11 +152,10 @@ export const characters: Record<CastId, Character> = {
     icon: "Bird",
     film: {
       file: "tableau-Kai",
-      anchor: "61%",
       title: "Nightingale",
       alt: {
-        fr: "Kai, les cheveux auburn et les yeux verts, survole les tours qui émergent des nuages au clair de lune.",
-        en: "Auburn-haired, green-eyed Kai flies above towers that rise through the moonlit clouds.",
+        fr: "Kai détourne ses yeux verts et garde un léger sourire, une écharpe bleue sur son armure de cuivre.",
+        en: "Kai looks away with a faint smile, a teal scarf draped over his copper-colored armor.",
       },
     },
     female: false,
@@ -190,11 +186,10 @@ export const characters: Record<CastId, Character> = {
     icon: "Sword",
     film: {
       file: "tableau-Effie",
-      anchor: "64%",
       title: "Raised by Wolves",
       alt: {
-        fr: "Effie sourit au soleil couchant, sa cape blanche au vent, devant les ruines de la Cité sombre.",
-        en: "Effie smiles at sunset, her white cloak billowing before the ruins of the Dark City.",
+        fr: "Effie éclate de rire, sa tresse brune sur l’épaule et sa tunique retenue par une broche de bronze.",
+        en: "Effie laughs, a chestnut braid over her shoulder and a bronze clasp fastening her tunic.",
       },
     },
     female: true,

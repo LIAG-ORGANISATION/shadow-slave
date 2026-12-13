@@ -53,7 +53,17 @@ Par exemple, pour enrichir Sunny au volume II, modifier `sunny.en.second` et `su
 
 ### Personnages et tableaux
 
-Le tableau utilise le nom de base de `film.file` avec les extensions `.webp` et `.mp4` dans `docs/media/`. Respecter les majuscules. Décrire le cadrage avec `film.anchor` et le contenu de l’image dans `film.alt`. Les fiches à deux périodes utilisent aussi un diptyque horizontal avec deux moitiés de même taille. Le volume I est à gauche. Associer son image à la classe CSS `.art-IDENTIFIANT`. Pour une fiche limitée au volume II, suivre la structure de Kai et ajouter le style de sa carte.
+Les cartes, la fiche, les Chroniques et la galerie partagent le portrait vertical `docs/media/<film.file>.webp`. Décrire la peinture dans les deux langues de `film.alt`. La loupe ouvre l’illustration complète. Le lien du tableau lance la boucle silencieuse `<film.file>.mp4` uniquement dans la galerie. Les profils à deux périodes conservent leurs illustrations historiques dans le comparateur. La classe `.art-IDENTIFIANT` y désigne un diptyque horizontal avec le volume I à gauche et le volume II à droite.
+
+Pour régénérer les exports depuis les PNG approuvés du carnet 03, utiliser Bash, g++ avec C++17 et FFmpeg avec libx264 et libwebp. Les noms de fichiers sont sensibles à la casse. Sans noms de personnage, le script recalcule les cinq tableaux.
+
+```sh
+bash scripts/portraits/render.sh /chemin/vers/Cohorte-AB Sunny Nephis
+npm run build
+npm run test:e2e -- tests/portraits.spec.ts
+```
+
+Le [rendu](scripts/portraits/atmosphere.cpp) anime uniquement la lumière, l’eau et les particules. Les masques suivent les coordonnées de chaque peinture. Vérifier les proportions du PNG avant de choisir la hauteur paire de la vidéo, puis repositionner ces masques pour tout nouveau cadrage. Chaque boucle dure sept secondes à 24 images par seconde. Contrôler le raccord, la pause, la reprise, le changement de portrait, la touche H et la préférence de mouvement réduit sur les deux éditions de `duo.html`.
 
 ### Lieux et atlas
 

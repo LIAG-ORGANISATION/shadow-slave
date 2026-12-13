@@ -11,7 +11,7 @@ import { pageUrl } from "../routes";
 export function Profile({ entry, id }: { entry: Character; id: EntryId }) {
   const { lang, media, t } = useEdition();
   const hash = useHash();
-  const [mode, setMode] = useState<"one" | "both" | null>(null);
+  const [mode, setMode] = useState<"portrait" | "one" | "both" | null>(null);
   const copy = entry[lang];
   const { limit } = useProgress();
   const { name, alt, second } = copy;
@@ -22,6 +22,7 @@ export function Profile({ entry, id }: { entry: Character; id: EntryId }) {
   const link = "duo.html?de=" + id + suffix;
   const image = media + entry.film.file + ".webp";
   const Icon = icons[entry.icon];
+  const portrait = <img src={image} alt={entry.film.alt[lang]} />;
   const playing = t.film + " · 7 s";
   const text = (
     <>
@@ -53,35 +54,30 @@ export function Profile({ entry, id }: { entry: Character; id: EntryId }) {
         </div>
       </div>
       <div className="folio">
-        {second ? (
-          <div className="art-stack">
-            <button
-              id="enlarge"
-              aria-label={t.enlargeFor + " " + name}
-              onClick={() => setMode("one")}
+        <div className="art-stack">
+          {limit >= 2 ? (
+            <a
+              className="city-portrait"
+              href={link}
+              aria-label={t.viewFilm + " " + name}
             >
-              <span
-                className={"diptych art-" + id}
-                role="img"
-                aria-label={reading.alt}
-              />
+              {portrait}
               <span className="lens">
-                <Search /> {t.enlarge}
+                <Play /> {playing}
               </span>
-            </button>
-          </div>
-        ) : (
-          <a
-            className="art-stack city-portrait"
-            href={link}
-            aria-label={t.viewFilm + " " + name}
+            </a>
+          ) : (
+            portrait
+          )}
+          <button
+            id="enlarge"
+            aria-label={t.enlargeFor + " " + name}
+            title={t.enlarge}
+            onClick={() => setMode("portrait")}
           >
-            <img src={image} alt={alt} />
-            <span className="lens">
-              <Play /> {playing}
-            </span>
-          </a>
-        )}
+            <Search />
+          </button>
+        </div>
         <div className="dossier">
           <small>
             <Icon /> {entry.female ? t.female : t.male} ·{" "}
@@ -120,9 +116,12 @@ export function Profile({ entry, id }: { entry: Character; id: EntryId }) {
           )}
           <div className="cast-links">
             {limit >= 2 && (
-              <a href={link}>
+              <a
+                href={link}
+                aria-label={t.viewFilm + " " + name + " · " + copy.caption}
+              >
                 <Play />
-                {second ? t.film : copy.caption}
+                {copy.caption}
               </a>
             )}
             <a href={"chroniques.html#" + id}>
@@ -149,18 +148,8 @@ export function Profile({ entry, id }: { entry: Character; id: EntryId }) {
           </div>
         </div>
       </div>
-      {second && limit >= 2 && (
-        <a className="tableau-link" href={link}>
-          <img loading="lazy" src={image} alt="" />
-          <span>
-            <Play />
-            {copy.caption}
-            <em>{playing}</em>
-          </span>
-        </a>
-      )}
       <Related id={id} />
-      {mode && second && (
+      {mode && (mode === "portrait" || (limit >= 2 && second)) && (
         <Modal
           id="art-modal"
           onClose={() => setMode(null)}
@@ -169,22 +158,24 @@ export function Profile({ entry, id }: { entry: Character; id: EntryId }) {
         >
           <div className="art-bar">
             <span>{name}</span>
-            <button
-              hidden={limit < 2}
-              id="swap"
-              onClick={() => setMode(both ? "one" : "both")}
-            >
-              {both ? t.single : t.compare}
-            </button>
+            {second && limit >= 2 && (
+              <button id="swap" onClick={() => setMode(both ? "one" : "both")}>
+                {both ? t.single : t.compare}
+              </button>
+            )}
             <button aria-label={t.closeArt} onClick={() => setMode(null)}>
               <X />
             </button>
           </div>
-          <div
-            className={"art-wide art-" + id}
-            role="img"
-            aria-label={both ? alt + " · " + second.alt : reading.alt}
-          />
+          {mode === "portrait"
+            ? portrait
+            : second && (
+                <div
+                  className={"art-wide art-" + id}
+                  role="img"
+                  aria-label={both ? alt + " · " + second.alt : reading.alt}
+                />
+              )}
         </Modal>
       )}
     </article>

@@ -27,7 +27,8 @@ main,
 #wall,
 figure,
 .shade,
-figure > * {
+.painting,
+.painting > * {
   position: absolute;
   inset: 0;
   margin: 0;
@@ -37,17 +38,77 @@ main {
   isolation: isolate;
 }
 figure {
+  --tone: #475972;
+  background:
+    radial-gradient(ellipse at 54% 36%, var(--tone), transparent 72%), #0b0c12;
   opacity: 0;
   transition: opacity 0.85s ease;
 }
 figure.current {
   opacity: 1;
 }
-figure > * {
+figure[data-portrait="nephis"] {
+  --tone: #997e79;
+}
+figure[data-portrait="cassie"] {
+  --tone: #505576;
+}
+figure[data-portrait="effie"] {
+  --tone: #96512f;
+}
+figure[data-portrait="kai"] {
+  --tone: #38606a;
+}
+figure::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(media/cite.jpg) center/cover;
+  mix-blend-mode: luminosity;
+  opacity: 0.31;
+}
+/* Fade the still and the video together so their edges never stack. */
+.painting {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: min(100%, 89dvh);
+  height: 100%;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 17%,
+    black 83%,
+    transparent
+  );
+}
+.painting > * {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: var(--anchor) 31%;
+  object-position: center top;
+}
+@media (max-aspect-ratio: 9/10) {
+  .painting {
+    width: 100%;
+    height: min(100%, 158vw);
+    mask-image: linear-gradient(black 74%, transparent);
+  }
+  .painting > * {
+    object-position: center 26%;
+  }
+  figure[data-portrait="sunny"] .painting > * {
+    object-position: 63% 26%;
+  }
+  figure[data-portrait="nephis"] .painting > * {
+    object-position: 42% 26%;
+  }
+}
+.full figure {
+  background: #08090b;
+}
+.full figure::before {
+  display: none;
 }
 video {
   opacity: 0;
@@ -201,11 +262,17 @@ nav svg {
 #switch:hover svg {
   transform: translateX(5px);
 }
-.full figure > * {
+.full .painting {
+  mask-image: none;
+  width: 100%;
+  height: 100%;
+}
+.full .painting > * {
   object-fit: contain;
   object-position: center;
 }
 .full :is(header, .shade, section, nav),
+#animate[hidden],
 [hidden] {
   display: none;
 }
