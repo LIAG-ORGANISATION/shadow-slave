@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><link rel="icon" href="data:,"><title>Dark City · Architecture</title>
+<style>
+@font-face{font-family:Title;src:url(../../media/cinzel.woff2)}
+@font-face{font-family:Text;src:url(../../media/spectral-400-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#392426,#090a10 75%);color:#f5eadd;font:16px Text,serif}
+main{width:min(94vw,calc((100svh - 200px)*1.6667),1560px);min-width:min(94vw,670px);padding:22px 0}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font:500 clamp(23px,3vw,38px) Title,serif;letter-spacing:.03em;margin:4px 0}
+small,button,a,b{font:600 13px Title,serif;color:#f0cb8b;letter-spacing:.04em}
+small{font-size:11px;letter-spacing:.22em}
+button{color:#dacaba;background:none;cursor:pointer;padding:9px 13px;border:1px solid transparent}
+button:hover,a:hover{color:white}
+button[aria-pressed=true]{border-color:#b99661;background:linear-gradient(120deg,#5b402a5e,#291c19);color:#ffe8b4}
+figure{position:relative;margin:15px 0;aspect-ratio:5/3;box-shadow:0 0 0 1px #b58b55a3,0 12px 35px #0005;--x:18%;isolation:isolate;overflow:hidden}
+img,input{width:100%;height:100%;position:absolute;inset:0;margin:0}
+#old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+input{cursor:ew-resize;opacity:0;z-index:3}
+figure:focus-within{outline:2px solid #ffdc98;outline-offset:3px}
+i{display:grid;place-items:center;position:absolute;top:0;bottom:0;left:var(--x);width:1px;background:#ffe5b6;box-shadow:0 0 5px #140b00}
+i:after{content:"‹  ›";position:absolute;white-space:pre;font:24px/36px Georgia;text-align:center;border:1px solid #ffe3af;background:#171318da;color:#ffde9e;border-radius:50%;width:36px}
+b{position:absolute;background:#0b0b10cc;padding:5px 12px;top:12px;left:12px;font-size:12px}
+b+b{left:auto;right:12px}
+footer{color:#d8cabf;font-size:15px}
+a{text-decoration:none;border-bottom:1px solid #a48a61;padding:5px 0}
+@media(max-width:680px){nav{width:100%;gap:0}button{padding:9px 6px;font-size:12px}footer{justify-content:center;text-align:center}b{top:5px;left:5px;font-size:10px}b+b{right:5px}}
+#visit{display:inline-flex;gap:14px;align-items:center;padding:11px 26px;background:linear-gradient(115deg,#512c1bba,#261914);box-shadow:0 0 16px #eea34a15,inset 0 0 14px #fbc34814;border:1px solid #c8a05b;color:#ffe1a3}
+#visit:before{content:"";height:8px;width:8px;transform:rotate(45deg);border:1px solid;box-shadow:0 0 7px #ffae4d}
+#visit:hover,#visit:focus-visible{background:#52301e;box-shadow:0 0 14px #ffe4ab28}
+#lang{margin-left:16px;padding:0 2px 2px;font-size:12px}
+h1{font-size:clamp(23px,2.4vw,36px)}
+@media(max-width:720px){header>div{width:100%}#lang{float:right}nav{width:100%;gap:2px}button{padding:9px 5px}footer{justify-content:center;text-align:center}footer span{font-size:14px}}
+</style>
+<main>
+<header>
+<div><small>Shadow Slave · V4</small><a id="lang" href="?lang=fr" data-fr="EN">FR</a>
+<h1 data-fr="La Cité sombre">Dark City</h1></div>
+<nav></nav>
+</header>
+<figure>
+<img id="new" src="V4-Toits.jpg" alt="Roofs · V4">
+<img id="old" src="V3-Toits.jpg" alt="Roofs · V3">
+<b>V3</b><b>V4</b><i aria-hidden="true"></i>
+<input type="range" min="0" max="100" step="0.1" value="18" aria-label="Visible portion of V3">
+</figure>
+<footer><span data-fr="Fais glisser le curseur pour comparer les deux versions.">Drag the slider to compare the two versions.</span>
+<a id="visit" href="visite.html#toits" data-fr="Explorer en 3D">Explore in 3D</a></footer>
+</main>
+<script>(() => {
+  // preview/comparison.ts
+  var french = new URLSearchParams(location.search).get("lang") === "fr";
+  var language = french ? "fr" : "en";
+  var shots = [
+    { file: "Toits", fr: "Toits", en: "Roofs", hash: "toits" },
+    { file: "Porte", fr: "Porte", en: "Gate", hash: "porte" },
+    { file: "Remparts", fr: "Remparts", en: "Ramparts", hash: "remparts" },
+    { file: "PorteNuit", fr: "Nuit", en: "Night", hash: "porte", night: true }
+  ];
+  var range = document.querySelector("input");
+  var before = document.querySelector("#old");
+  var after = document.querySelector("#new");
+  var menu = document.querySelector("nav");
+  var visit = document.querySelector("#visit");
+  var langSwitch = document.querySelector("#lang");
+  document.documentElement.lang = language;
+  document.title = french ? "La Cit\xE9 sombre \xB7 Architecture" : "Dark City \xB7 Architecture";
+  langSwitch.href = french ? "?lang=en" : "?lang=fr";
+  document.querySelectorAll("[data-fr]").forEach((el) => {
+    if (french) el.textContent = el.dataset.fr;
+  });
+  menu.ariaLabel = french ? "Points de vue" : "Views";
+  range.ariaLabel = french ? "Part visible de la V3" : "Visible portion of V3";
+  range.oninput = () => document.querySelector("figure").style.setProperty("--x", range.value + "%");
+  function show(shot) {
+    const params = new URLSearchParams({ lang: language });
+    if (shot.night) params.set("nuit", "1");
+    visit.href = "visite.html?" + params.toString() + "#" + shot.hash;
+    before.src = "V3-" + shot.file + ".jpg";
+    after.src = "V4-" + shot.file + ".jpg";
+    before.alt = shot[language] + " \xB7 V3";
+    after.alt = shot[language] + " \xB7 V4";
+    menu.querySelectorAll("button").forEach(
+      (item, index) => item.setAttribute("aria-pressed", String(shots[index] === shot))
+    );
+  }
+  for (const shot of shots) {
+    const tab = document.createElement("button");
+    tab.textContent = shot[language];
+    tab.onclick = () => show(shot);
+    menu.append(tab);
+  }
+  show(shots[0]);
+})();
+</script>
+</html>
