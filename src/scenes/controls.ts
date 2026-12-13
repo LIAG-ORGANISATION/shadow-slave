@@ -35,6 +35,8 @@
     Bifurcation: "Fork",
     Hauteurs: "Heights",
     Submersion: "Flood",
+    "Revenir au jour à marée basse": "Day at low tide",
+    "Passer à la nuit à marée haute": "Night at high tide",
     "À l’entrée du Labyrinthe…": "Entering the Labyrinth…",
     "LA SALLE DU TRÔNE": "THRONE ROOM",
     "Château lumineux": "Bright Castle",

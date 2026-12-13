@@ -29,6 +29,8 @@ React renders a full HTML document for each page and locale at build time. The c
 | Static rendering and local HTTP server | [scripts](scripts) |
 | Data integrity and browser tests | [tests](tests) |
 
+[Compare the four updated scenes](https://liag-organisation.github.io/shadow-slave/preview/rivage/?lang=en&scene=cite&vue=toits) at matching camera angles. Drag the divider or use the arrow keys, then choose **Explore in 3D** to open that view.
+
 The five precompiled Three.js scenes in `docs/media/` load in iframes on demand. The React viewer releases the frame when closed. A still image is available when WebGL 2 is unavailable. The gallery respects reduced motion and loads video for the selected character only.
 
 ## Verification
@@ -44,7 +46,7 @@ Set `CHROMIUM` to an existing Chromium executable to use it instead. The full ch
 
 Start with one observable behavior. Add a failing test, implement the smallest change that passes, then refactor and run the complete suite. The [contribution guide](CONTRIBUTING.md) includes focused commands and scene review steps.
 
-Run `npm run capture -- --label before` before a visual change and repeat with `--label after` once implemented. Each run builds the site and saves eight PNGs with a manifest under `.captures/<label>/`. Pass `--fallback` after the label to exercise the still images without WebGL. Use a new label for each run.
+Run `npm run capture -- --label before` before a visual change and repeat with `--label after` once implemented. Each run builds the site and saves nine PNGs (including the Dark City horizon) with a manifest under `.captures/<label>/`. Pass `--fallback` after the label to exercise the still images without WebGL. Use a new label for each run.
 
 Codex discovers the repository's [skills](SKILLS.md) in `.agents/skills/`. Run `npm run skills:check` to validate the catalogue, local references and pinned file hashes offline.
 

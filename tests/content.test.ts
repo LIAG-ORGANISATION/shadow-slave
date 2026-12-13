@@ -1,8 +1,13 @@
+import * as hall from "../src/scenes/hall";
+import * as barrow from "../src/scenes/barrow";
+import * as reef from "../src/scenes/reef";
+import * as cityArchitecture from "../src/scenes/city-architecture";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { entries, entryIds, cast, worlds } from "../src/content/catalog";
+import { cityAtmosphere } from "../src/scenes/city-atmosphere";
 import { search } from "../src/content/search";
 import { sceneAssets, scenes, spireAngle } from "../src/scenes/config";
 import {
@@ -98,4 +103,44 @@ test("each generated edition contains real HTML and working relative links", () 
         );
       }
     }
+});
+
+test("the published shore exports contain the latest shaders", () => {
+  for (const [id, source] of Object.entries({
+    cite: { ...cityAtmosphere, ...cityArchitecture },
+    ile: barrow,
+    trone: hall,
+    labyrinthe: reef,
+  })) {
+    const scene = readFileSync("docs/media/" + id + ".html", "utf8");
+    for (const [name, shader] of Object.entries(source))
+      assert.ok(
+        scene.includes(shader.trim()),
+        "Missing shader revision: " + id + "/" + name,
+      );
+  }
+});
+
+test("the city viewer can start at the stained glass and rejects unknown shots", () => {
+  assert.equal(
+    sceneAssets("cite", "fr", "toits").frame,
+    "cite.html?lang=fr#toits",
+  );
+  assert.equal(sceneAssets("cite", "en", "porte").still, "cite-porte.jpg");
+  assert.equal(sceneAssets("cite", "en", "../toits").frame, "cite.html");
+});
+
+test("deep links to the shore select matching 3D and still cameras", () => {
+  for (const [id, views] of [
+    ["ile", ["rivage", "racines", "canopee"]],
+    ["trone", ["nef", "trone", "galerie"]],
+    ["labyrinthe", ["bifurcation", "hauteurs", "submersion"]],
+  ] as const) {
+    for (const view of views) {
+      const assets = sceneAssets(id, "fr", view);
+      assert.equal(assets.frame, id + ".html?lang=fr#" + view);
+      assert.equal(assets.still, id + "-" + view + ".jpg");
+      assert.ok(existsSync("docs/media/" + assets.still));
+    }
+  }
 });

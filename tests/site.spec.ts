@@ -224,3 +224,20 @@ test("old favorite IDs survive migration and edits sync across tabs", async ({
     await other.close();
   }
 });
+
+test("Dark City opens at the horizon, switches light and returns to the ramparts", async ({
+  page,
+}) => {
+  await page.goto("cite-sombre.html?visite=cite&vue=horizon");
+  const frame = page.frameLocator("iframe");
+  const view = (name: string) =>
+    frame.getByRole("button", { name, exact: true });
+  await expect(frame.locator(".ready nav")).toBeVisible({ timeout: 30000 });
+  await expect(view("Horizon")).toHaveAttribute("aria-pressed", "true");
+  await view("Night").click();
+  await expect(view("Day")).toBeVisible();
+  await view("Ramparts").click();
+  await expect(view("Ramparts")).toHaveAttribute("aria-pressed", "true");
+  await view("Day").click();
+  await expect(view("Night")).toBeVisible();
+});

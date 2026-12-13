@@ -12,6 +12,7 @@ await build({
   entryPoints: {
     app: "src/client.tsx",
     "media/scene-language": "src/scenes/controls.ts",
+    "preview/rivage/comparison": "src/scenes/comparison.ts",
   },
   outdir: output,
   bundle: true,

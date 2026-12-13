@@ -92,18 +92,25 @@ try {
       return "portrait";
     });
     for (const [id, { entry }] of Object.entries(scenes)) {
-      await capture(id, entry + ".html?visite=" + id, desktop, async (page) => {
-        const still = page.locator(".fallback img");
-        await page.locator("iframe").or(still).waitFor();
-        if (await still.isVisible()) {
-          await still.evaluate(async (img) =>
-            (img as HTMLImageElement).decode(),
-          );
-          return "fallback";
-        }
-        await page.frameLocator("iframe").locator(".ready nav").waitFor();
-        return "webgl";
-      });
+      const route = entry + ".html?visite=" + id;
+      await capture(id, route, desktop, sceneReady);
+      if (id === "cite")
+        await capture(
+          "cite-horizon",
+          route + "&vue=horizon",
+          desktop,
+          sceneReady,
+        );
+    }
+    async function sceneReady(page: Page) {
+      const still = page.locator(".fallback img");
+      await page.locator("iframe").or(still).waitFor();
+      if (await still.isVisible()) {
+        await still.evaluate(async (img) => (img as HTMLImageElement).decode());
+        return "fallback";
+      }
+      await page.frameLocator("iframe").locator(".ready nav").waitFor();
+      return "webgl";
     }
     const manifest = {
       label,

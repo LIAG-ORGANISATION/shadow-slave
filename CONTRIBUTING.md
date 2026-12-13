@@ -67,6 +67,21 @@ Pour une nouvelle visite, étendre `SceneId` dans [model.ts](src/content/model.t
 
 La visionneuse envoie `{ conceptVisible: boolean }` quand le lecteur ouvre ou ferme la référence artistique. La Flèche renvoie `{ spireView: number }` pour les angles de 0 à 6. La visionneuse vérifie l’origine, la fenêtre émettrice et la valeur avant de modifier les liens.
 
+### Visites du Rivage oublié
+
+Les modules GLSL de [src/scenes](src/scenes) sont intégrés dans les exports autonomes. Le test Node vérifie leur présence pour repérer les exports périmés. Pour modifier un rendu, copier le module dans le dossier de création indiqué, puis exécuter `npm run build` dans ce projet avec Node 24 et Python 3.
+
+| Sources de création | Modules vers le dossier `view/` | Export vers `docs/media/` | Cadrages supplémentaires pour `&vue=` |
+| --- | --- | --- | --- |
+| Cite4 | `city-atmosphere.ts`, `city-architecture.ts` renommé `architecture.ts` | `Cite.html` → `cite.html` | `toits`, `porte`, `horizon` |
+| Barrow12 | `barrow.ts` | `Ashen.html` → `ile.html` | `rivage`, `racines`, `canopee` |
+| Chateau3 | `hall.ts` | `Chateau.html` → `trone.html` | `nef`, `trone`, `galerie` |
+| Labyrinthe2 | `reef.ts` | `Visite.html` → `labyrinthe.html` | `bifurcation`, `hauteurs`, `submersion` |
+
+Conserver les balises de `scene-runes.css` et `scene-language.js` dans le document de l’encyclopédie lors du remplacement. Les noms autorisés par [config.ts](src/scenes/config.ts) sélectionnent la caméra dans le fragment de l’iframe et le fichier de secours `ID-vue.jpg`. Une valeur inconnue revient au plan initial `ID.jpg`.
+
+Le [comparateur bilingue](src/scenes/comparison.ts) est accessible sur [la vue des Toits](https://liag-organisation.github.io/shadow-slave/preview/rivage/?lang=fr&scene=cite&vue=toits). Son script est compilé avec le site. Seule cette page charge les captures historiques de `docs/preview/rivage/`, prises depuis le commit `73d9f30`. Le rendu actuel utilise les images de secours dans `docs/media/`. Pour les actualiser, reprendre les quatre cadrages dans l’ordre des boutons, en qualité HD à 1440 × 864, DPR 1, mouvement réduit et commandes masquées. Conserver la montée des eaux sur Submersion. Vérifier les liens avec `npm run test:e2e -- tests/shore.spec.ts`.
+
 ## Comparer deux rendus
 
 Installer Chromium comme indiqué dans la section suivante. Le [script de capture](scripts/capture.ts) recompile le site et lance son serveur sur un port local libre. Exécuter la première commande avant la modification, puis les suivantes après.
@@ -80,7 +95,7 @@ npm run capture -- --label after-stills --fallback
 Chaque dossier `.captures/<label>/` est local et ignoré par Git. Choisir un nom inédit à chaque exécution. Le fichier `manifest.json` indique que la série est complète. Il consigne la version de Chromium, la taille, le DPR, la préférence de mouvement, la route et le mode de chaque vue.
 
 - **Interface.** Vérifier les coins et le halo du bouton sur l’accueil anglais, la lisibilité à 390 px en français et le cadrage de Kai dans la galerie. Compléter au clavier, au toucher et à 320 px si nécessaire.
-- **Scènes.** Comparer les cinq plans initiaux à 1280 × 800, à mode identique. Contrôler les silhouettes, les contacts au sol et les textures à taille réelle. Utiliser la comparaison intégrée pour retrouver la référence artistique. Vérifier séparément les images de secours.
+- **Scènes.** Comparer les cinq plans initiaux et le plan Horizon de la Cité sombre à 1280 × 800, à mode identique. Contrôler les silhouettes, les contacts au sol et les textures à taille réelle. Utiliser la comparaison intégrée pour retrouver la référence artistique. Vérifier séparément les images de secours.
 - **Mouvement.** Les captures utilisent le mouvement réduit. Le temps et les graines aléatoires des exports peuvent varier. Rejouer les changements de plan à vitesse normale sur l’appareil cible. Pour une optimisation, conserver le même trajet, la même résolution et la même lumière. Relever le délai de première image, puis la médiane et le 95e percentile des durées d’image à chaud. Indiquer appareil, navigateur et DPR avec les résultats.
 
 ## Compatibilité et tests

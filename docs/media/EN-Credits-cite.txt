@@ -9,3 +9,9 @@ https://polyhaven.com/license
 
 V2 • Horizon
 An illustration made with OpenAI ImageGen was projected onto Blender geometry to depict the distant mountains and the Crimson Spire. The reefs, coral, waves and reflections are procedural.
+
+V3 • Shore mist
+Atmospheric lighting and reef shading in GLSL build on the geometry and artwork from version 2.
+
+V4 • Stone City
+The cathedral, gateway, stained glass and pavements are original interpretations for this visit. Their architectural details are illustrative. Stone and roof textures and vertex occlusion are generated locally.

@@ -11,3 +11,9 @@ https://polyhaven.com/license
 
 Version 2 • Horizon
 La vue des montagnes lointaines et de la Flèche cramoisie utilise une illustration originale générée avec OpenAI ImageGen, projetée sur un relief Blender. Les récifs, les coraux, le champ de vagues et les reflets sont procéduraux.
+
+Version 3 • Brume du Rivage
+Éclairage atmosphérique et récifs modifiés en GLSL. La géométrie et les ressources visuelles de la version 2 sont conservées.
+
+Version 4 • La Cité de pierre
+Architecture d’interprétation du sanctuaire, de la grande porte et des quartiers. Le dessin des vitraux et les motifs sculptés sont des propositions visuelles pour cette visite. La pierre, l’ardoise et les ombres de contact utilisent des données calculées localement.

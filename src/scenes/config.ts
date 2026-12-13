@@ -62,13 +62,15 @@ export const sceneFor = (id: EntryId) => {
   const entry = entries[id];
   return entry.kind === "place" ? entry.scene : undefined;
 };
+const cameraIds: Partial<Record<SceneId, readonly string[]>> = {
+  cite: ["horizon", "toits", "porte"],
+  ile: ["rivage", "racines", "canopee"],
+  trone: ["nef", "trone", "galerie"],
+  labyrinthe: ["bifurcation", "hauteurs", "submersion"],
+  fleche: ["interieur"],
+};
 export function sceneAssets(id: SceneId, lang: Locale, view: string | null) {
-  const angle =
-    id === "cite" && view === "horizon"
-      ? "horizon"
-      : id === "fleche" && view === "interieur"
-        ? "interieur"
-        : "";
+  const angle = view && cameraIds[id]?.includes(view) ? view : "";
   return {
     frame:
       id +
